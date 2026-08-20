@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <rect width="1200" height="630" fill="#F8F5EF"/>
+  <rect x="24" y="24" width="1152" height="582" fill="none" stroke="#DDD7CE" stroke-width="2"/>
+  <line x1="540" y1="200" x2="660" y2="200" stroke="#B28A58" stroke-width="3"/>
+  <text x="600" y="300" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="84" fill="#171717">Sketch Studio</text>
+  <text x="600" y="380" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-size="34" fill="#5E5A54">Handmade portraits from your favourite memories</text>
+  <text x="600" y="470" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="24" letter-spacing="6" fill="#B28A58">CUSTOM PENCIL PORTRAIT SKETCHES</text>
+</svg>
