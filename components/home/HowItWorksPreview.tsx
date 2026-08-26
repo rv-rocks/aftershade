@@ -1,52 +1,48 @@
-import Link from "next/link";
+import { processSteps } from "@/data/site";
 import { SectionHeading } from "@/components/common/SectionHeading";
+import { Button } from "@/components/common/Button";
 import { PageContainer } from "@/components/layout/PageContainer";
-
-const steps = [
-  {
-    number: "01",
-    title: "Send your photo",
-    text: "Share a clear photo through the order form or WhatsApp.",
-  },
-  {
-    number: "02",
-    title: "Choose size & pay",
-    text: "Pick a package and pay securely via Razorpay.",
-  },
-  {
-    number: "03",
-    title: "Receive your sketch",
-    text: "Approve the preview, then get the original delivered.",
-  },
-];
 
 export function HowItWorksPreview() {
   return (
-    <section className="bg-cream py-16 md:py-24">
-      <PageContainer>
-        <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
-          <SectionHeading
-            eyebrow="How it works"
-            title="From Photo to Keepsake in Three Steps"
-          />
-          <Link
-            href="/how-it-works"
-            className="shrink-0 text-sm font-medium text-ink underline underline-offset-4 transition hover:text-bronze"
-          >
-            See the full process →
-          </Link>
-        </div>
-        <ol className="mt-12 grid gap-6 md:grid-cols-3">
-          {steps.map((step) => (
-            <li key={step.number} className="border border-line bg-paper p-8">
-              <p className="font-serif text-3xl text-bronze">{step.number}</p>
-              <h3 className="mt-4 font-serif text-xl text-ink">{step.title}</h3>
-              <p className="mt-3 text-sm leading-relaxed text-stone">
-                {step.text}
-              </p>
+    <section className="bg-dark text-cream">
+      <PageContainer className="py-16 sm:py-24">
+        <SectionHeading
+          eyebrow="How it works"
+          title="From Photo to Finished Art"
+          description="A simple, personal process — you stay involved at every step."
+        />
+        <ol className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+          {processSteps.map((step) => (
+            <li key={step.number} className="flex gap-5">
+              <span
+                aria-hidden="true"
+                className="font-display text-3xl font-semibold text-accent"
+              >
+                {step.number}
+              </span>
+              <div>
+                <h3 className="font-display text-xl font-semibold text-cream">
+                  {step.title}
+                </h3>
+                <p className="mt-1.5 text-sm leading-relaxed text-cream/70">
+                  {step.description}
+                </p>
+              </div>
             </li>
           ))}
         </ol>
+        <div className="mt-12 text-center">
+          <Button
+            href="/how-it-works"
+            variant="outline"
+            className="border-cream/30 text-cream hover:border-accent hover:text-accent"
+            trackEvent="order_click"
+            trackParams={{ source: "how_it_works_preview" }}
+          >
+            See the Full Process
+          </Button>
+        </div>
       </PageContainer>
     </section>
   );

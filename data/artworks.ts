@@ -1,163 +1,76 @@
-import type { Artwork, ArtworkCategoryFilter } from "@/types";
+import type { Artwork } from "@/types";
 
-export const artworkCategories: ReadonlyArray<{
-  id: ArtworkCategoryFilter;
-  label: string;
-}> = [
+export const categories: { id: string; label: string }[] = [
   { id: "all", label: "All" },
-  { id: "pencil", label: "Pencil Portraits" },
-  { id: "couple", label: "Couple Sketches" },
-  { id: "family", label: "Family Sketches" },
-  { id: "pet", label: "Pet Sketches" },
-  { id: "celebrity", label: "Celebrity Sketches" },
-  { id: "color", label: "Color Sketches" },
+  { id: "charcoal", label: "Charcoal Portraits" },
+  { id: "painting", label: "Paintings" },
 ];
 
-// PLACEHOLDER: replace image paths and alt text with real artwork
-// before launch (see README.md "Content checklist").
 export const artworks: Artwork[] = [
   {
-    id: "pencil-01",
-    title: "Portrait Study 01",
-    category: "pencil",
-    image: "/images/artworks/pencil/pencil-portrait-01.svg",
-    alt: "Placeholder pencil portrait sketch — replace with real artwork",
+    id: "smiley",
+    title: "Smiley",
+    category: "charcoal",
+    image: "/images/artworks/smiley.jpg",
+    alt: "Hand-drawn charcoal portrait of a smiling subject",
     featured: true,
+    description:
+      "A black and white charcoal portrait full of creativity and detail, showcasing the skill and artistic vision of Creative Portraits.",
   },
   {
-    id: "pencil-02",
-    title: "Portrait Study 02",
-    category: "pencil",
-    image: "/images/artworks/pencil/pencil-portrait-02.svg",
-    alt: "Placeholder pencil portrait sketch — replace with real artwork",
+    id: "classical-girl",
+    title: "Classical Girl",
+    category: "charcoal",
+    image: "/images/artworks/classical-girl.jpg",
+    alt: "Charcoal portrait inspired by the elegance of Indian classical dance",
     featured: true,
+    description:
+      "Inspired by the elegance of India's classical dance traditions — a portrait that captures intricate beauty and cultural richness with artistic precision.",
   },
   {
-    id: "pencil-03",
-    title: "Portrait Study 03",
-    category: "pencil",
-    image: "/images/artworks/pencil/pencil-portrait-03.svg",
-    alt: "Placeholder pencil portrait sketch — replace with real artwork",
-    featured: false,
+    id: "the-drenched",
+    title: "The Drenched",
+    category: "charcoal",
+    image: "/images/artworks/the-drenched.jpg",
+    alt: "Dramatic charcoal portrait of a boy as water cascades over him",
+    description:
+      "A striking portrait capturing the raw emotion of a boy as water cascades over him — powerful, intimate and evocative visual storytelling.",
   },
   {
-    id: "pencil-04",
-    title: "Portrait Study 04",
-    category: "pencil",
-    image: "/images/artworks/pencil/pencil-portrait-04.svg",
-    alt: "Placeholder pencil portrait sketch — replace with real artwork",
-    featured: false,
-  },
-  {
-    id: "couple-01",
-    title: "Couple Sketch 01",
-    category: "couple",
-    image: "/images/artworks/couple/couple-sketch-01.svg",
-    alt: "Placeholder couple sketch — replace with real artwork",
+    id: "lord-krishna",
+    title: "Lord Krishna",
+    category: "painting",
+    image: "/images/artworks/lord-krishna.jpg",
+    alt: "Painting of Lord Krishna capturing divine beauty and cultural heritage",
     featured: true,
+    description:
+      "A beautiful painting of Lord Krishna that reflects a dedication to capturing divine beauty and cultural heritage in fine art.",
   },
   {
-    id: "couple-02",
-    title: "Couple Sketch 02",
-    category: "couple",
-    image: "/images/artworks/couple/couple-sketch-02.svg",
-    alt: "Placeholder couple sketch — replace with real artwork",
-    featured: false,
+    id: "hanumanji",
+    title: "Hanumanji",
+    category: "painting",
+    image: "/images/artworks/hanumanji.jpg",
+    alt: "Detailed painting of Hanumanji combining spiritual meaning with artistic quality",
+    description:
+      "A carefully crafted portrait of Hanumanji that combines spiritual meaning with artistic quality, detailed and culturally meaningful.",
   },
   {
-    id: "couple-03",
-    title: "Couple Sketch 03",
-    category: "couple",
-    image: "/images/artworks/couple/couple-sketch-03.svg",
-    alt: "Placeholder couple sketch — replace with real artwork",
-    featured: false,
-  },
-  {
-    id: "family-01",
-    title: "Family Sketch 01",
-    category: "family",
-    image: "/images/artworks/family/family-sketch-01.svg",
-    alt: "Placeholder family sketch — replace with real artwork",
-    featured: true,
-  },
-  {
-    id: "family-02",
-    title: "Family Sketch 02",
-    category: "family",
-    image: "/images/artworks/family/family-sketch-02.svg",
-    alt: "Placeholder family sketch — replace with real artwork",
-    featured: false,
-  },
-  {
-    id: "family-03",
-    title: "Family Sketch 03",
-    category: "family",
-    image: "/images/artworks/family/family-sketch-03.svg",
-    alt: "Placeholder family sketch — replace with real artwork",
-    featured: false,
-  },
-  {
-    id: "pet-01",
-    title: "Pet Portrait 01",
-    category: "pet",
-    image: "/images/artworks/pet/pet-sketch-01.svg",
-    alt: "Placeholder pet sketch — replace with real artwork",
-    featured: true,
-  },
-  {
-    id: "pet-02",
-    title: "Pet Portrait 02",
-    category: "pet",
-    image: "/images/artworks/pet/pet-sketch-02.svg",
-    alt: "Placeholder pet sketch — replace with real artwork",
-    featured: false,
-  },
-  {
-    id: "pet-03",
-    title: "Pet Portrait 03",
-    category: "pet",
-    image: "/images/artworks/pet/pet-sketch-03.svg",
-    alt: "Placeholder pet sketch — replace with real artwork",
-    featured: false,
-  },
-  {
-    id: "celebrity-01",
-    title: "Celebrity Sketch 01",
-    category: "celebrity",
-    image: "/images/artworks/celebrity/celebrity-sketch-01.svg",
-    alt: "Placeholder celebrity sketch — replace with real artwork",
-    featured: false,
-  },
-  {
-    id: "celebrity-02",
-    title: "Celebrity Sketch 02",
-    category: "celebrity",
-    image: "/images/artworks/celebrity/celebrity-sketch-02.svg",
-    alt: "Placeholder celebrity sketch — replace with real artwork",
-    featured: false,
-  },
-  {
-    id: "color-01",
-    title: "Color Sketch 01",
-    category: "color",
-    image: "/images/artworks/color/color-sketch-01.svg",
-    alt: "Placeholder color sketch — replace with real artwork",
-    featured: true,
-  },
-  {
-    id: "color-02",
-    title: "Color Sketch 02",
-    category: "color",
-    image: "/images/artworks/color/color-sketch-02.svg",
-    alt: "Placeholder color sketch — replace with real artwork",
-    featured: true,
-  },
-  {
-    id: "color-03",
-    title: "Color Sketch 03",
-    category: "color",
-    image: "/images/artworks/color/color-sketch-03.svg",
-    alt: "Placeholder color sketch — replace with real artwork",
-    featured: false,
+    id: "mt-fuji",
+    title: "Mt. Fuji",
+    category: "painting",
+    image: "/images/artworks/mt-fuji.jpg",
+    alt: "Oil painting of Mount Fuji capturing its beauty and calmness",
+    description:
+      "A carefully made painting capturing the landmark's beauty and calmness — precise art blended with emotional storytelling.",
   },
 ];
+
+export function getArtworksByCategory(category: string): Artwork[] {
+  if (category === "all") return artworks;
+  return artworks.filter((artwork) => artwork.category === category);
+}
+
+export function getFeaturedArtworks(): Artwork[] {
+  return artworks.filter((artwork) => artwork.featured);
+}

@@ -1,46 +1,45 @@
 import Link from "next/link";
-import { site } from "@/data/site";
-import { Button } from "@/components/common/Button";
+import Image from "next/image";
+import { siteConfig, navLinks } from "@/data/site";
+import { NavItem } from "@/components/layout/NavItem";
 import { MobileMenu } from "@/components/layout/MobileMenu";
-
-const navLinks = [
-  { label: "Gallery", href: "/gallery" },
-  { label: "Pricing", href: "/pricing" },
-  { label: "How It Works", href: "/how-it-works" },
-  { label: "About", href: "/about" },
-  { label: "Blog", href: "/blog" },
-  { label: "Contact", href: "/contact" },
-];
+import { PageContainer } from "@/components/layout/PageContainer";
+import { Button } from "@/components/common/Button";
 
 export function Header() {
   return (
-    <header className="sticky top-0 z-40 border-b border-line bg-cream/95 backdrop-blur">
-      <div className="mx-auto flex h-16 w-full max-w-6xl items-center justify-between px-4 sm:px-6 md:h-20 lg:max-w-7xl">
+    <header className="sticky top-0 z-40 border-b border-line bg-cream/90 backdrop-blur">
+      <PageContainer className="flex h-16 items-center justify-between gap-4 sm:h-20">
         <Link
           href="/"
-          className="font-serif text-xl tracking-tight text-ink md:text-2xl"
-          aria-label={`${site.name} — home`}
+          className="group inline-flex items-center gap-2.5"
+          aria-label={`${siteConfig.brandName} — home`}
         >
-          {site.name}
+          <Image
+            src="/images/logo.jpg"
+            alt={`${siteConfig.brandName} logo`}
+            width={1254}
+            height={1254}
+            className="h-9 w-9 rounded-sm bg-white object-contain p-1 shadow-sm transition-transform duration-300 group-hover:-rotate-6 sm:h-10 sm:w-10"
+          />
+          <span className="font-display text-xl font-semibold tracking-tight text-ink">
+            {siteConfig.brandName}
+          </span>
         </Link>
-        <nav aria-label="Main" className="hidden items-center gap-7 lg:flex">
+
+        <nav aria-label="Main navigation" className="hidden items-center gap-6 lg:flex">
           {navLinks.map((link) => (
-            <Link
-              key={link.href}
-              href={link.href}
-              className="text-sm text-stone transition hover:text-ink"
-            >
-              {link.label}
-            </Link>
+            <NavItem key={link.href} href={link.href} label={link.label} />
           ))}
         </nav>
-        <div className="hidden lg:block">
-          <Button href="/order" size="sm">
-            Order Now
+
+        <div className="flex items-center gap-3">
+          <Button href="/order" size="sm" className="hidden sm:inline-flex">
+            Commission a Portrait
           </Button>
+          <MobileMenu links={[{ label: "Home", href: "/" }, ...navLinks]} />
         </div>
-        <MobileMenu links={navLinks} />
-      </div>
+      </PageContainer>
     </header>
   );
 }

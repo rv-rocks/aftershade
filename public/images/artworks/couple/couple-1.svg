@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1500" viewBox="0 0 1200 1500">
+  <rect width="1200" height="1500" fill="#F8F5EF"/>
+  <rect x="72" y="75" width="1056" height="1350" fill="none" stroke="#B28A58" stroke-width="2" opacity="0.6"/>
+  <g stroke="#B28A58" stroke-width="1.5" fill="none" opacity="0.35" stroke-linecap="round">
+    <path d="M240 1050 Q 420 675, 600 975 T 960 825"/>
+    <path d="M300 1170 Q 480 900, 720 1125"/>
+    <circle cx="600" cy="630" r="120"/>
+    <path d="M528 600 h144"/>
+    <path d="M540 540 l 60 60"/>
+    <path d="M660 540 l 60 60"/>
+  </g>
+  <text x="50%" y="50%" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="54" font-style="italic" fill="#171717">Anniversary Couple Sketch</text>
+  <text x="50%" y="56%" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="34" fill="#5E5A54">Couple Sketches</text>
+  <text x="50%" y="93%" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="19" letter-spacing="2" fill="#5E5A54">Sample artwork — replace with real artwork</text>
+</svg>

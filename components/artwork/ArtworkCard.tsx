@@ -1,61 +1,59 @@
 import Image from "next/image";
-import { artworkCategories } from "@/data/artworks";
 import type { Artwork } from "@/types";
+import { cn } from "@/lib/utils";
 
-function categoryLabel(category: Artwork["category"]): string {
-  return (
-    artworkCategories.find((c) => c.id === category)?.label ?? category
-  );
-}
+type ArtworkCardProps = {
+  artwork: Artwork;
+  priority?: boolean;
+  onSelect?: (artwork: Artwork) => void;
+  className?: string;
+};
 
 export function ArtworkCard({
   artwork,
+  priority = false,
   onSelect,
-}: {
-  artwork: Artwork;
-  onSelect?: (artwork: Artwork) => void;
-}) {
+  className,
+}: ArtworkCardProps) {
   const content = (
-    <>
-      <div className="relative aspect-[4/5] overflow-hidden border border-line bg-sand">
+    <div className={cn("group relative", className)}>
+      <div className="relative aspect-[4/5] w-full overflow-hidden rounded-sm bg-accent-light shadow-soft">
         <Image
           src={artwork.image}
           alt={artwork.alt}
           fill
-          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-          className="object-cover transition-transform duration-500 group-hover:scale-[1.04]"
+          sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
+          priority={priority}
+          className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
         />
-        {onSelect && (
-          <span className="absolute inset-x-0 bottom-0 flex translate-y-full items-center justify-center bg-ink/85 py-3 text-xs font-medium uppercase tracking-[0.2em] text-cream transition-transform duration-300 group-hover:translate-y-0">
-            View sketch
-          </span>
-        )}
+        <span
+          aria-hidden="true"
+          className="absolute inset-0 bg-ink/0 transition-colors duration-300 group-hover:bg-ink/10"
+        />
       </div>
-      <div className="mt-3 flex items-baseline justify-between gap-3">
-        <h3 className="font-serif text-lg leading-snug text-ink">
+      <div className="mt-4">
+        <h3 className="font-display text-xl font-semibold text-ink">
           {artwork.title}
         </h3>
-        <span className="shrink-0 text-[11px] uppercase tracking-[0.15em] text-stone">
-          {categoryLabel(artwork.category)}
-        </span>
+        <p className="mt-0.5 text-xs uppercase tracking-widest text-muted">
+          {artwork.category}
+        </p>
       </div>
-    </>
+    </div>
   );
 
   if (onSelect) {
     return (
-      <figure className="group">
-        <button
-          type="button"
-          onClick={() => onSelect(artwork)}
-          className="block w-full text-left"
-          aria-label={`View ${artwork.title}`}
-        >
-          {content}
-        </button>
-      </figure>
+      <button
+        type="button"
+        onClick={() => onSelect(artwork)}
+        className="block w-full text-left focus-visible:outline-2 focus-visible:outline-offset-4"
+        aria-label={`View ${artwork.title} — ${artwork.category}`}
+      >
+        {content}
+      </button>
     );
   }
 
-  return <figure className="group">{content}</figure>;
+  return content;
 }

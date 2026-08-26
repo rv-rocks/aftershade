@@ -1,27 +1,34 @@
-import { Button } from "@/components/common/Button";
+import { getFeaturedArtworks } from "@/data/artworks";
 import { SectionHeading } from "@/components/common/SectionHeading";
-import { ArtworkGrid } from "@/components/artwork/ArtworkGrid";
+import { ArtworkCard } from "@/components/artwork/ArtworkCard";
+import { Button } from "@/components/common/Button";
 import { PageContainer } from "@/components/layout/PageContainer";
-import { artworks } from "@/data/artworks";
-
-const featured = artworks.filter((artwork) => artwork.featured).slice(0, 6);
 
 export function FeaturedArtwork() {
+  const featured = getFeaturedArtworks();
+
   return (
-    <section className="bg-cream py-16 md:py-24">
+    <section className="py-16 sm:py-24">
       <PageContainer>
-        <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
-          <SectionHeading
-            eyebrow="The gallery"
-            title="Featured Sketches"
-            description="A selection of recent work — portraits, couples, families and pets, each drawn entirely by hand."
-          />
-          <Button href="/gallery" variant="secondary" className="shrink-0">
+        <SectionHeading
+          eyebrow="Featured work"
+          title="A Glimpse of My Portraits & Paintings"
+          description="Every portrait and painting is created entirely by hand — each line, shadow and expression shaped from real photographs."
+        />
+        <div className="mt-12 grid grid-cols-2 gap-x-5 gap-y-10 sm:gap-x-8 lg:grid-cols-3">
+          {featured.map((artwork) => (
+            <ArtworkCard key={artwork.id} artwork={artwork} />
+          ))}
+        </div>
+        <div className="mt-12 text-center">
+          <Button
+            href="/gallery"
+            variant="outline"
+            trackEvent="gallery_view"
+            trackParams={{ source: "home" }}
+          >
             View Full Gallery
           </Button>
-        </div>
-        <div className="mt-10">
-          <ArtworkGrid artworks={featured} />
         </div>
       </PageContainer>
     </section>

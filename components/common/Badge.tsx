@@ -1,28 +1,16 @@
 import { cn } from "@/lib/utils";
 
-type BadgeTone = "bronze" | "sand" | "ink";
-
-const toneClasses: Record<BadgeTone, string> = {
-  bronze: "bg-bronze text-white",
-  sand: "bg-sand text-ink",
-  ink: "bg-ink text-cream",
+type BadgeProps = {
+  children: React.ReactNode;
+  className?: string;
 };
 
-export function Badge({
-  children,
-  tone = "sand",
-  className,
-}: {
-  children: React.ReactNode;
-  tone?: BadgeTone;
-  className?: string;
-}) {
+export function Badge({ children, className }: BadgeProps) {
   return (
     <span
       className={cn(
-        "inline-flex items-center px-3 py-1 text-[11px] font-medium uppercase tracking-[0.15em]",
-        toneClasses[tone],
-        className,
+        "inline-flex items-center rounded-full border border-line bg-white/60 px-3 py-1 text-xs font-medium uppercase tracking-widest text-muted",
+        className
       )}
     >
       {children}

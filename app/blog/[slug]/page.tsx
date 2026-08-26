@@ -1,147 +1,141 @@
 import type { Metadata } from "next";
-import { notFound } from "next/navigation";
 import Image from "next/image";
+import { notFound } from "next/navigation";
+import { getAllPosts, getPostBySlug, getRelatedPosts } from "@/data/blog";
 import { PageContainer } from "@/components/layout/PageContainer";
 import { Breadcrumb } from "@/components/common/Breadcrumb";
-import { CtaSection } from "@/components/common/CtaSection";
+import { CTASection } from "@/components/layout/CTASection";
 import { BlogCard } from "@/components/blog/BlogCard";
-import { JsonLd } from "@/components/seo/JsonLd";
-import { blogPosts } from "@/data/blog";
-import { site } from "@/data/site";
-import { formatDate } from "@/lib/utils";
-
-interface BlogPostPageProps {
-  params: Promise<{ slug: string }>;
-}
+import { Divider } from "@/components/common/Divider";
 
 export function generateStaticParams() {
-  return blogPosts.map((post) => ({ slug: post.slug }));
+  return getAllPosts().map((post) => ({ slug: post.slug }));
 }
 
 export async function generateMetadata({
   params,
-}: BlogPostPageProps): Promise<Metadata> {
+}: {
+  params: Promise<{ slug: string }>;
+}): Promise<Metadata> {
   const { slug } = await params;
-  const post = blogPosts.find((p) => p.slug === slug);
+  const post = getPostBySlug(slug);
   if (!post) return {};
   return {
     title: post.title,
-    description: post.description,
+    description: post.excerpt,
+    alternates: { canonical: `/blog/${post.slug}` },
     openGraph: {
-      type: "article",
       title: post.title,
-      description: post.description,
-      images: [{ url: post.image, width: 1600, height: 900, alt: post.imageAlt }],
+      description: post.excerpt,
+      type: "article",
+      publishedTime: post.date,
     },
   };
 }
 
-export default async function BlogPostPage({ params }: BlogPostPageProps) {
+export default async function BlogArticlePage({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}) {
   const { slug } = await params;
-  const post = blogPosts.find((p) => p.slug === slug);
+  const post = getPostBySlug(slug);
   if (!post) notFound();
 
-  const related = blogPosts.filter((p) => p.slug !== post.slug).slice(0, 2);
-
-  const articleSchema = {
-    "@context": "https://schema.org",
-    "@type": "Article",
-    headline: post.title,
-    description: post.description,
-    datePublished: post.date,
-    image: `${site.siteUrl}${post.image}`,
-    author: { "@type": "Person", name: site.artistName },
-    publisher: { "@type": "Organization", name: site.name },
-  };
+  const related = getRelatedPosts(post);
 
   return (
     <>
-      <article>
-        <header className="border-b border-line bg-paper">
-          <PageContainer className="py-12 md:py-16">
-            <Breadcrumb
-              items={[
-                { label: "Home", href: "/" },
-                { label: "Blog", href: "/blog" },
-                { label: post.title },
-              ]}
-            />
-            <h1 className="mt-5 max-w-3xl font-serif text-4xl leading-tight tracking-tight text-ink md:text-5xl">
-              {post.title}
-            </h1>
-            <p className="mt-4 text-xs uppercase tracking-[0.15em] text-stone">
-              {formatDate(post.date)} · {post.readMinutes} min read
-            </p>
-          </PageContainer>
-        </header>
-        <PageContainer className="py-10 md:py-14">
-          <div className="relative mx-auto aspect-[16/9] max-w-4xl overflow-hidden border border-line">
-            <Image
-              src={post.image}
-              alt={post.imageAlt}
-              fill
-              priority
-              sizes="(max-width: 896px) 100vw, 896px"
-              className="object-cover"
-            />
-          </div>
-          <div className="mx-auto mt-10 max-w-3xl space-y-6">
-            {post.content.map((section, index) => {
-              if (section.type === "heading") {
+      <PageContainer size="md" className="py-12 sm:py-16">
+        <Breadcrumb
+          items={[
+            { label: "Home", href: "/" },
+            { label: "Blog", href: "/blog" },
+            { label: post.title },
+          ]}
+        />
+        <div className="mt-8">
+          <p className="flex flex-wrap items-center gap-3 text-xs uppercase tracking-widest text-muted">
+            <span>{post.category}</span>
+            <span aria-hidden="true" className="text-line">·</span>
+            <time dateTime={post.date}>
+              {new Date(post.date).toLocaleDateString("en-IN", {
+                year: "numeric",
+                month: "long",
+                day: "numeric",
+              })}
+            </time>
+            <span aria-hidden="true" className="text-line">·</span>
+            <span>{post.readingTime}</span>
+          </p>
+          <h1 className="mt-4 text-balance font-display text-3xl font-semibold text-ink sm:text-4xl lg:text-5xl">
+            {post.title}
+          </h1>
+          <p className="mt-4 text-pretty text-lg leading-relaxed text-muted">
+            {post.excerpt}
+          </p>
+        </div>
+
+        <div className="mt-10 overflow-hidden rounded-sm bg-accent-light shadow-soft">
+          <Image
+            src={post.image}
+            alt={post.imageAlt}
+            width={1600}
+            height={900}
+            className="h-auto w-full"
+          />
+        </div>
+
+        <div className="mt-10 space-y-6">
+          {post.content.map((block, index) => {
+            switch (block.type) {
+              case "h2":
                 return (
                   <h2
                     key={index}
-                    className="pt-4 font-serif text-2xl text-ink md:text-3xl"
+                    className="pt-2 font-display text-2xl font-semibold text-ink sm:text-3xl"
                   >
-                    {section.text}
+                    {block.text}
                   </h2>
                 );
-              }
-              if (section.type === "list") {
+              case "ul":
                 return (
-                  <ul
-                    key={index}
-                    className="list-disc space-y-2 pl-5 text-[15px] leading-relaxed text-ink/85 marker:text-bronze"
-                  >
-                    {section.items.map((item) => (
-                      <li key={item}>{item}</li>
+                  <ul key={index} className="space-y-2.5 text-muted">
+                    {block.items.map((item) => (
+                      <li key={item} className="flex items-start gap-2.5">
+                        <span aria-hidden="true" className="mt-0.5 text-accent">✦</span>
+                        {item}
+                      </li>
                     ))}
                   </ul>
                 );
-              }
-              return (
-                <p
-                  key={index}
-                  className="text-[15px] leading-relaxed text-ink/85"
-                >
-                  {section.text}
-                </p>
-              );
-            })}
-          </div>
-          <JsonLd data={articleSchema} />
-        </PageContainer>
-      </article>
-      <section className="border-t border-line bg-cream py-12 md:py-16">
-        <PageContainer>
-          <h2 className="font-serif text-2xl text-ink">Keep reading</h2>
-          <div className="mt-6 grid gap-6 md:grid-cols-2">
-            {related.map((p) => (
-              <BlogCard key={p.slug} post={p} />
+              default:
+                return (
+                  <p key={index} className="text-pretty leading-relaxed text-muted">
+                    {block.text}
+                  </p>
+                );
+            }
+          })}
+        </div>
+
+        <Divider className="my-12" />
+
+        <div>
+          <h2 className="font-display text-2xl font-semibold text-ink">
+            Continue Reading
+          </h2>
+          <div className="mt-6 grid gap-10 sm:grid-cols-2">
+            {related.map((relatedPost) => (
+              <BlogCard key={relatedPost.slug} post={relatedPost} />
             ))}
           </div>
-        </PageContainer>
-      </section>
-      <CtaSection
-        title="Ready to order your own sketch?"
-        description="From photo to keepsake in a few simple steps."
-        primary={{
-          label: "Order Your Sketch",
-          href: "/order",
-          event: "order_click",
-          params: { source: "blog_cta" },
-        }}
-        secondary={{ label: "View Gallery", href: "/gallery" }}
+        </div>
+      </PageContainer>
+
+      <CTASection
+        title="Your Memories Deserve to Be Drawn"
+        description="Send a photo and let the artist turn it into a sketch you'll keep forever."
       />
     </>
   );

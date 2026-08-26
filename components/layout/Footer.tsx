@@ -1,114 +1,116 @@
 import Link from "next/link";
-import { site } from "@/data/site";
-import { whatsappLinks } from "@/lib/whatsapp";
-
-const exploreLinks = [
-  { label: "Gallery", href: "/gallery" },
-  { label: "Pricing", href: "/pricing" },
-  { label: "How It Works", href: "/how-it-works" },
-  { label: "About", href: "/about" },
-  { label: "Testimonials", href: "/testimonials" },
-  { label: "Blog", href: "/blog" },
-];
-
-const supportLinks = [
-  { label: "Order a Sketch", href: "/order" },
-  { label: "FAQ", href: "/faq" },
-  { label: "Contact", href: "/contact" },
-  { label: "Privacy Policy", href: "/privacy-policy" },
-  { label: "Terms", href: "/terms" },
-];
+import Image from "next/image";
+import { siteConfig, footerCategories, footerPages } from "@/data/site";
+import { whatsappUrl, whatsappMessages } from "@/lib/whatsapp";
+import { PageContainer } from "@/components/layout/PageContainer";
 
 export function Footer() {
+  const year = new Date().getFullYear();
+
   return (
-    <footer className="bg-ink text-cream/75">
-      <div className="mx-auto w-full max-w-6xl px-4 py-14 sm:px-6 md:py-16 lg:max-w-7xl">
-        <div className="grid gap-10 md:grid-cols-4">
-          <div>
-            <p className="font-serif text-2xl text-cream">{site.name}</p>
-            <p className="mt-2 font-script text-xl text-bronze">
-              {site.tagline}
-            </p>
-            <p className="mt-4 text-sm leading-relaxed">{site.location}</p>
-          </div>
-          <nav aria-label="Explore">
-            <h4 className="text-xs font-medium uppercase tracking-[0.2em] text-cream/50">
-              Explore
-            </h4>
-            <ul className="mt-4 space-y-2.5">
-              {exploreLinks.map((link) => (
-                <li key={link.href}>
-                  <Link
-                    href={link.href}
-                    className="text-sm transition hover:text-cream"
-                  >
-                    {link.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </nav>
-          <nav aria-label="Support">
-            <h4 className="text-xs font-medium uppercase tracking-[0.2em] text-cream/50">
-              Support
-            </h4>
-            <ul className="mt-4 space-y-2.5">
-              {supportLinks.map((link) => (
-                <li key={link.href}>
-                  <Link
-                    href={link.href}
-                    className="text-sm transition hover:text-cream"
-                  >
-                    {link.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </nav>
-          <div>
-            <h4 className="text-xs font-medium uppercase tracking-[0.2em] text-cream/50">
-              Get in Touch
-            </h4>
-            <ul className="mt-4 space-y-2.5 text-sm">
-              <li>
-                <a
-                  href={whatsappLinks.chat()}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="transition hover:text-cream"
-                >
-                  WhatsApp: {site.whatsappNumber}
-                </a>
-              </li>
-              <li>
-                <a
-                  href={`mailto:${site.email}`}
-                  className="transition hover:text-cream"
-                >
-                  {site.email}
-                </a>
-              </li>
-              <li>
-                <a
-                  href={site.instagramUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="transition hover:text-cream"
-                >
-                  {site.instagramHandle}
-                </a>
-              </li>
-            </ul>
-          </div>
+    <footer className="border-t border-line bg-white/40">
+      <PageContainer className="grid gap-12 py-14 sm:grid-cols-2 lg:grid-cols-4 lg:py-20">
+        <div>
+          <Link href="/" className="inline-flex items-center gap-2.5">
+            <Image
+              src="/images/logo.jpg"
+              alt={`${siteConfig.brandName} logo`}
+              width={1254}
+              height={1254}
+              className="h-9 w-9 rounded-sm bg-white object-contain p-1 shadow-sm"
+            />
+            <span className="font-display text-xl font-semibold text-ink">
+              {siteConfig.brandName}
+            </span>
+          </Link>
+          <p className="mt-4 max-w-xs text-sm leading-relaxed text-muted">
+            {siteConfig.tagline}. Handmade charcoal portraits and original oil
+            paintings — drawn and painted with care.
+          </p>
         </div>
-        <div className="mt-12 flex flex-col gap-2 border-t border-cream/15 pt-6 text-xs sm:flex-row sm:items-center sm:justify-between">
+
+        <nav aria-label="Footer — pages">
+          <h3 className="font-display text-lg font-semibold text-ink">Explore</h3>
+          <ul className="mt-4 space-y-2.5">
+            {footerPages.map((link) => (
+              <li key={link.href}>
+                <Link
+                  href={link.href}
+                  className="text-sm text-muted transition-colors hover:text-accent"
+                >
+                  {link.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+
+        <nav aria-label="Footer — portfolio categories">
+          <h3 className="font-display text-lg font-semibold text-ink">Portfolio</h3>
+          <ul className="mt-4 space-y-2.5">
+            {footerCategories.map((link) => (
+              <li key={link.href}>
+                <Link
+                  href={link.href}
+                  className="text-sm text-muted transition-colors hover:text-accent"
+                >
+                  {link.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+
+        <div>
+          <h3 className="font-display text-lg font-semibold text-ink">Get in Touch</h3>
+          <ul className="mt-4 space-y-2.5 text-sm text-muted">
+            <li>
+              <a
+                href={whatsappUrl(whatsappMessages.chat)}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="transition-colors hover:text-accent"
+              >
+                WhatsApp
+              </a>
+            </li>
+            <li>
+              <a
+                href={`mailto:${siteConfig.email}`}
+                className="transition-colors hover:text-accent"
+              >
+                {siteConfig.email}
+              </a>
+            </li>
+            <li>
+              <a
+                href={siteConfig.instagramUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="transition-colors hover:text-accent"
+              >
+                Instagram
+              </a>
+            </li>
+            <li>{siteConfig.location}</li>
+          </ul>
+        </div>
+      </PageContainer>
+
+      <div className="border-t border-line">
+        <PageContainer className="flex flex-col items-center justify-between gap-3 py-6 text-xs text-muted sm:flex-row">
           <p>
-            © {new Date().getFullYear()} {site.name}. All rights reserved.
+            © {year} {siteConfig.brandName}. All rights reserved.
           </p>
-          <p className="font-script text-base text-bronze">
-            Every sketch is drawn by hand.
-          </p>
-        </div>
+          <div className="flex items-center gap-5">
+            <Link href="/privacy-policy" className="transition-colors hover:text-accent">
+              Privacy Policy
+            </Link>
+            <Link href="/terms" className="transition-colors hover:text-accent">
+              Terms
+            </Link>
+          </div>
+        </PageContainer>
       </div>
     </footer>
   );

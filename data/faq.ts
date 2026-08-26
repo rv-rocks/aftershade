@@ -1,78 +1,76 @@
-import type { FaqItem } from "@/types";
+import type { FAQItem } from "@/types";
 
-// PLACEHOLDER: answers are consistent with the placeholder pricing and
-// delivery data. Review all answers with the artist before launch.
-export const faqs: FaqItem[] = [
+export const faqItems: FAQItem[] = [
   {
     id: "photo",
     question: "What photo should I send?",
     answer:
-      "Send a clear, well-lit photo where the face is fully visible and in focus. A recent photo works best. Avoid blurry images, faces hidden by objects, and strong backlighting. If you are unsure, message us on WhatsApp and we will help you pick the right one.",
+      "Send a clear, well-lit photo where the subject's face is visible and not hidden by objects or heavy shadows. A good resolution helps us capture more detail. You can send more than one photo so we can choose the best one.",
   },
   {
     id: "time",
     question: "How long does a sketch take?",
     answer:
-      "Most single portraits take 5–10 days depending on size. Couple and family sketches take a little longer because of the extra subjects. You will receive a digital preview before the final piece is completed.",
+      "A standard A4 charcoal portrait typically takes 5–7 days. Larger pieces and multi-subject portraits or paintings take a little longer. We will confirm the exact timeline when your order is placed.",
   },
   {
     id: "shipping",
     question: "Do you ship outside the city?",
     answer:
-      "Yes. Sketches are delivered across India in safe, flat packaging that protects the artwork from bending and moisture.",
+      "Yes. We pack every sketch safely and ship across the country with tracked courier services. Delivery time depends on your location and will be confirmed after your order.",
   },
   {
     id: "couple",
     question: "Can I order a couple sketch?",
     answer:
-      "Absolutely. Couple sketches are one of the most popular orders, especially for anniversaries, weddings and Valentine's Day. Send a photo where both faces are clearly visible.",
+      "Absolutely. Couple sketches are one of our most popular gifts for anniversaries and engagements. Send us clear photos of both people and we will design a warm composition for you.",
   },
   {
-    id: "multiple-people",
+    id: "multiple",
     question: "Can I add multiple people?",
     answer:
-      "Yes. The Family Sketch package supports 3–5 people in a single composition. For larger groups, message us on WhatsApp and we will suggest the best size and layout.",
+      "Yes. Our family sketches can include up to five subjects. We can combine people from different photos into one composition. If you have more than five people, contact us and we will figure out the best option.",
   },
   {
     id: "frames",
     question: "Do you provide frames?",
     answer:
-      "Sketches are delivered unframed so you can choose a frame that matches your space. The paper is thick enough to sit in most standard frames.",
+      "Framing is available for select sizes. Let us know if you want a frame when ordering, and we will share the available options and pricing.",
   },
   {
     id: "changes",
     question: "Can I request changes?",
     answer:
-      "Yes. Before finalisation you will receive a digital preview and can request small adjustments to make sure the sketch matches your expectations.",
+      "Yes. You receive a preview before the final artwork is finished, and we offer free minor adjustments. Major composition changes after the preview may be subject to a small revision fee.",
   },
   {
     id: "original",
     question: "Is the original sketch delivered?",
     answer:
-      "Yes. You receive the original hand-drawn artwork, not a print. A digital copy of the finished sketch is also shared with you.",
+      "Yes, the original hand-drawn sketch is delivered to you. Depending on the package, digital copies may also be provided so you can share them online.",
   },
   {
     id: "payment",
     question: "How does payment work?",
     answer:
-      "After your order is confirmed, you will receive a secure Razorpay payment link. You can pay by UPI, card or net banking. Payment details are handled entirely by Razorpay.",
+      "After you place your order and we confirm the details, we send you a secure Razorpay payment link. You can pay by UPI, card, or net banking before we begin the sketch.",
   },
   {
     id: "urgent",
     question: "Do you accept urgent orders?",
     answer:
-      "Sometimes, depending on the current workload. Message us on WhatsApp with your preferred delivery date and we will let you know if it is possible.",
+      "Urgent orders are sometimes possible depending on our current workload. Please message us on WhatsApp with your deadline and we will let you know if we can accommodate it.",
   },
   {
-    id: "low-quality",
+    id: "lowquality",
     question: "What happens if I send a low-quality photo?",
     answer:
-      "We will let you know before starting. If the photo is too blurry or the face is not clearly visible, we will suggest an alternative photo so the final sketch looks its best.",
+      "A blurry or heavily compressed photo can limit the amount of detail we can capture. If the photo quality is too low, we will let you know and ask for a clearer one before starting.",
   },
   {
     id: "packaging",
     question: "How will my artwork be packaged?",
     answer:
-      "Each sketch is protected with rigid backing and corner guards, then sealed in a moisture-safe packet. This keeps the artwork flat and undamaged in transit.",
+      "Every sketch is placed in a protective sleeve with a rigid cardboard backing and packed in a sturdy mailer, so it reaches you in perfect condition.",
   },
 ];

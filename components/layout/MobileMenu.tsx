@@ -1,36 +1,30 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useId, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { site } from "@/data/site";
+import type { NavLink } from "@/types";
+import { cn } from "@/lib/utils";
 import { Button } from "@/components/common/Button";
 
-type MobileMenuLink = { label: string; href: string };
+type MobileMenuProps = {
+  links: NavLink[];
+};
 
-export function MobileMenu({ links }: { links: MobileMenuLink[] }) {
+export function MobileMenu({ links }: MobileMenuProps) {
   const [open, setOpen] = useState(false);
+  const panelId = useId();
   const pathname = usePathname();
-  const triggerRef = useRef<HTMLButtonElement>(null);
-  const closeRef = useRef<HTMLButtonElement>(null);
-
-  useEffect(() => {
-    setOpen(false);
-  }, [pathname]);
 
   useEffect(() => {
     if (!open) return;
-    const onKey = (event: KeyboardEvent) => {
-      if (event.key === "Escape") {
-        setOpen(false);
-        triggerRef.current?.focus();
-      }
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setOpen(false);
     };
-    document.addEventListener("keydown", onKey);
+    document.addEventListener("keydown", onKeyDown);
     document.body.style.overflow = "hidden";
-    closeRef.current?.focus();
     return () => {
-      document.removeEventListener("keydown", onKey);
+      document.removeEventListener("keydown", onKeyDown);
       document.body.style.overflow = "";
     };
   }, [open]);
@@ -38,76 +32,54 @@ export function MobileMenu({ links }: { links: MobileMenuLink[] }) {
   return (
     <div className="lg:hidden">
       <button
-        ref={triggerRef}
         type="button"
+        className="inline-flex h-10 w-10 items-center justify-center rounded-sm text-ink transition-colors hover:text-accent focus-visible:outline-2"
         aria-expanded={open}
-        aria-controls="mobile-menu"
-        onClick={() => setOpen(true)}
-        className="flex h-10 w-10 items-center justify-center text-ink"
+        aria-controls={panelId}
+        aria-label={open ? "Close menu" : "Open menu"}
+        onClick={() => setOpen((value) => !value)}
       >
-        <span className="sr-only">Open menu</span>
         <svg
+          aria-hidden="true"
           viewBox="0 0 24 24"
-          className="h-6 w-6"
           fill="none"
           stroke="currentColor"
           strokeWidth="1.5"
-          aria-hidden="true"
+          className="h-6 w-6"
         >
-          <path d="M3 6h18M3 12h18M3 18h18" strokeLinecap="round" />
+          {open ? (
+            <path d="M6 6l12 12M18 6L6 18" strokeLinecap="round" />
+          ) : (
+            <path d="M4 7h16M4 12h16M4 17h16" strokeLinecap="round" />
+          )}
         </svg>
       </button>
 
-      {open && (
-        <div id="mobile-menu" className="fixed inset-0 z-50 bg-cream">
-          <div className="flex h-16 items-center justify-between border-b border-line px-4 md:h-20">
-            <span className="font-serif text-xl tracking-tight">
-              {site.name}
-            </span>
-            <button
-              ref={closeRef}
-              type="button"
-              onClick={() => setOpen(false)}
-              className="flex h-10 w-10 items-center justify-center text-ink"
-            >
-              <span className="sr-only">Close menu</span>
-              <svg
-                viewBox="0 0 24 24"
-                className="h-6 w-6"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="1.5"
-                aria-hidden="true"
-              >
-                <path d="M5 5l14 14M19 5L5 19" strokeLinecap="round" />
-              </svg>
-            </button>
-          </div>
-          <nav
-            aria-label="Mobile"
-            className="flex flex-col px-4 pb-10 pt-6"
-          >
+      {open ? (
+        <div
+          id={panelId}
+          className="fixed inset-x-0 top-16 bottom-0 z-40 overflow-y-auto border-t border-line bg-cream px-5 pb-10 pt-6 sm:top-20"
+        >
+          <nav aria-label="Mobile navigation" className="flex flex-col">
             {links.map((link) => (
               <Link
                 key={link.href}
                 href={link.href}
                 onClick={() => setOpen(false)}
-                className="border-b border-line/70 py-4 font-serif text-2xl text-ink transition hover:text-bronze"
+                className={cn(
+                  "border-b border-line py-4 font-display text-2xl text-ink transition-colors hover:text-accent",
+                  pathname === link.href && "text-accent"
+                )}
               >
                 {link.label}
               </Link>
             ))}
-            <Button
-              href="/order"
-              size="lg"
-              className="mt-8"
-              onClick={() => setOpen(false)}
-            >
-              Order Now
-            </Button>
           </nav>
+          <Button href="/order" size="lg" className="mt-8 w-full" onClick={() => setOpen(false)}>
+            Commission a Portrait
+          </Button>
         </div>
-      )}
+      ) : null}
     </div>
   );
 }

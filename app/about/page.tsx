@@ -1,131 +1,128 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { PageHero } from "@/components/layout/PageHero";
-import { PageContainer } from "@/components/layout/PageContainer";
+import { siteConfig } from "@/data/site";
+import { PageHeader } from "@/components/layout/PageHeader";
+import { CTASection } from "@/components/layout/CTASection";
 import { SectionHeading } from "@/components/common/SectionHeading";
-import { CtaSection } from "@/components/common/CtaSection";
-import { site } from "@/data/site";
+import { PageContainer } from "@/components/layout/PageContainer";
+import { Divider } from "@/components/common/Divider";
 
-// PLACEHOLDER: statistics below are indicative. Confirm real numbers
-// with the artist before launch.
+export const metadata: Metadata = {
+  title: "About the Artists",
+  description:
+    "Meet Jenil Joshi and Vyom Patadiya, the artists behind the handmade charcoal portraits and oil paintings.",
+  alternates: { canonical: "/about" },
+  openGraph: {
+    title: "About the Artists | Creative Portraits",
+    description: "Meet the hands behind the handmade portraits and paintings.",
+  },
+};
+
 const stats = [
-  { value: "6+", label: "Years of experience" },
-  { value: "1000+", label: "Sketches completed" },
-  { value: "500+", label: "Happy customers" },
+  { value: "2", label: "Artists, One Vision" },
   { value: "100%", label: "Handmade" },
+  { value: "6+", label: "Featured Works" },
+  { value: "100%", label: "Made in India" },
 ];
 
 const tools = [
-  "Graphite pencils (6B–4H)",
-  "Premium sketch paper",
-  "Kneaded and vinyl erasers",
-  "Fineliners for detail work",
-  "Archival mounting and packaging",
+  "Charcoal",
+  "Graphite pencils",
+  "Oil paints",
+  "Brushes",
+  "Blending stumps",
+  "Acid-free archival paper",
+  "Fixative spray",
 ];
-
-export const metadata: Metadata = {
-  title: "About the Artist",
-  description: `The story, philosophy and tools behind ${site.name} — handmade portrait sketches drawn entirely by hand.`,
-};
 
 export default function AboutPage() {
   return (
     <>
-      <PageHero
-        title="About the Artist"
-        description={`Meet ${site.artistName} — the artist behind every sketch.`}
-        crumbs={[{ label: "Home", href: "/" }, { label: "About" }]}
+      <PageHeader
+        eyebrow="Meet the artists"
+        title="About the Artists"
+        description={`Behind every portrait is a patient hand, a sharp charcoal and a deep love for faces and stories.`}
+        breadcrumbs={[{ label: "Home", href: "/" }, { label: "About" }]}
       />
-      <section className="bg-cream py-12 md:py-16">
-        <PageContainer className="grid items-start gap-10 md:grid-cols-2 md:gap-14">
-          <div className="relative aspect-[4/5] overflow-hidden border border-line bg-sand">
-            <Image
-              src="/images/artist/artist-portrait.svg"
-              alt="Placeholder artist photograph — replace with a real photo of the artist"
-              fill
-              sizes="(max-width: 768px) 100vw, 50vw"
-              className="object-cover"
+
+      <section className="py-12 sm:py-16">
+        <PageContainer className="grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
+          <div className="relative mx-auto w-full max-w-sm">
+            <div
+              aria-hidden="true"
+              className="absolute -inset-3 rotate-2 rounded-sm border border-line bg-white/40"
             />
+            <div className="relative overflow-hidden rounded-sm shadow-lift">
+              <Image
+                src="/images/artworks/the-drenched.jpg"
+                alt="Charcoal portrait artwork 'The Drenched' by the artists"
+                width={1295}
+                height={1600}
+                className="h-auto w-full"
+              />
+            </div>
           </div>
           <div>
-            <SectionHeading
-              eyebrow="The story"
-              title="Sketching Is a Patient Craft"
-            />
-            <div className="mt-6 space-y-4 text-[15px] leading-relaxed text-stone">
+            <p className="font-script text-2xl text-accent">
+              {siteConfig.brandName}
+            </p>
+            <h2 className="mt-2 font-display text-3xl font-semibold text-ink sm:text-4xl">
+              Two Artists, One Craft
+            </h2>
+            <div className="mt-5 space-y-4 text-pretty leading-relaxed text-muted">
               <p>
-                {site.artistName} fell in love with drawing as a child,
-                filling school notebooks with portraits of friends and family.
-                What began as a pastime grew into a craft built on patience,
-                observation and a respect for the person in front of the
-                pencil.
+                We are {siteConfig.artistName}, two partners based in Gujarat,
+                India, dedicated to the craft of fine art. Together, we create
+                personalized black and white portraits and paintings that
+                capture more than just a face.
               </p>
               <p>
-                Every commission follows the same belief: a portrait is not
-                just a likeness — it is a memory. The goal is to capture the
-                expression, the light and the feeling of the photograph, so
-                the finished sketch feels like the person, not a copy of a
-                picture.
-              </p>
-              <p>
-                Work is done entirely by hand, one sketch at a time, which is
-                why each order is taken with care and why the process includes
-                a preview before finalisation.
+                Our approach is simple and heartfelt — we prioritize the small
+                nuances that make each story unique. We transform your favorite
+                memories into hand-drawn treasures for you and your loved ones
+                to keep.
               </p>
             </div>
-            <blockquote className="mt-8 border-l-2 border-bronze pl-5 font-serif text-xl italic leading-relaxed text-ink">
-              “A good sketch should feel like the person you love, not like a
-              drawing of them.”
-            </blockquote>
+            <Divider className="my-8 max-w-xs" />
+            <div className="grid grid-cols-2 gap-6 sm:grid-cols-4">
+              {stats.map((stat) => (
+                <div key={stat.label}>
+                  <p className="font-display text-3xl font-semibold text-accent sm:text-4xl">
+                    {stat.value}
+                  </p>
+                  <p className="mt-1 text-xs uppercase tracking-widest text-muted">
+                    {stat.label}
+                  </p>
+                </div>
+              ))}
+            </div>
           </div>
         </PageContainer>
       </section>
-      <section className="border-y border-line bg-ink py-14 text-cream md:py-16">
-        <PageContainer>
-          <dl className="grid grid-cols-2 gap-8 text-center md:grid-cols-4">
-            {stats.map((stat) => (
-              <div key={stat.label}>
-                <dd className="font-serif text-4xl text-bronze md:text-5xl">
-                  {stat.value}
-                </dd>
-                <dt className="mt-2 text-xs uppercase tracking-[0.2em] text-cream/60">
-                  {stat.label}
-                </dt>
-              </div>
-            ))}
-          </dl>
-        </PageContainer>
-      </section>
-      <section className="bg-cream py-16 md:py-24">
+
+      <section className="border-t border-line bg-white/40 py-16 sm:py-20">
         <PageContainer>
           <SectionHeading
-            eyebrow="The studio"
-            title="Tools & Materials"
-            description="Simple tools, used carefully."
+            eyebrow="Tools of the trade"
+            title="Materials Used"
+            description="Quality tools and materials make portraits and paintings that last for generations."
           />
-          <ul className="mt-8 grid max-w-2xl gap-3">
+          <ul className="mx-auto mt-10 flex max-w-3xl flex-wrap justify-center gap-3">
             {tools.map((tool) => (
               <li
                 key={tool}
-                className="flex items-center gap-3 border border-line bg-paper px-5 py-3.5 text-sm text-ink"
+                className="rounded-full border border-line bg-white/60 px-5 py-2 text-sm text-muted"
               >
-                <span aria-hidden="true" className="h-px w-4 bg-bronze" />
                 {tool}
               </li>
             ))}
           </ul>
         </PageContainer>
       </section>
-      <CtaSection
-        title="Would you like a sketch of someone you love?"
-        description="Start with a photo and a size — we handle the rest."
-        primary={{
-          label: "Order Your Sketch",
-          href: "/order",
-          event: "order_click",
-          params: { source: "about_cta" },
-        }}
-        secondary={{ label: "View Gallery", href: "/gallery" }}
+
+      <CTASection
+        title="Commission Your Portrait or Painting"
+        description="Limited slots available for bespoke charcoal portraits and original oil paintings. Share your vision and secure your commission."
       />
     </>
   );

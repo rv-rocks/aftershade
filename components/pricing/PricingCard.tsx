@@ -1,93 +1,99 @@
-import { Badge } from "@/components/common/Badge";
-import { Button } from "@/components/common/Button";
-import { TrackClick } from "@/components/analytics/TrackClick";
-import { formatPrice } from "@/lib/utils";
-import { whatsappLinks } from "@/lib/whatsapp";
 import type { PricingPlan } from "@/types";
+import { formatPrice } from "@/lib/utils";
+import { orderOnWhatsapp, whatsappUrl } from "@/lib/whatsapp";
+import { Button } from "@/components/common/Button";
+import { cn } from "@/lib/utils";
 
-export function PricingCard({ plan }: { plan: PricingPlan }) {
+type PricingCardProps = {
+  plan: PricingPlan;
+  className?: string;
+};
+
+export function PricingCard({ plan, className }: PricingCardProps) {
+  const orderMessage = orderOnWhatsapp(plan.title, plan.size, plan.subjects);
+  const hasPaymentLink = Boolean(plan.paymentLink);
+
   return (
-    <article
-      className={`flex h-full flex-col border bg-paper p-7 ${
-        plan.popular ? "border-ink" : "border-line"
-      }`}
+    <div
+      className={cn(
+        "relative flex flex-col rounded-sm border border-line bg-white/60 p-8 shadow-soft",
+        plan.popular && "border-accent bg-white",
+        className
+      )}
     >
-      <div className="flex items-start justify-between gap-3">
-        <h2 className="font-serif text-2xl text-ink">{plan.title}</h2>
-        {plan.popular && <Badge tone="ink">Popular</Badge>}
-      </div>
-      <dl className="mt-5 space-y-2 text-sm">
-        {plan.size && (
+      {plan.popular ? (
+        <span className="absolute -top-3 left-1/2 -translate-x-1/2 rounded-full bg-accent px-4 py-1 text-xs font-medium uppercase tracking-widest text-white">
+          Most Popular
+        </span>
+      ) : null}
+
+      <h3 className="font-display text-2xl font-semibold text-ink">
+        {plan.title}
+      </h3>
+      <p className="mt-3 flex items-baseline gap-1.5">
+        <span className="font-display text-4xl font-semibold text-ink">
+          {formatPrice(plan.price)}
+        </span>
+        <span className="text-sm text-muted">onwards</span>
+      </p>
+
+      <dl className="mt-6 space-y-2 text-sm text-muted">
+        {plan.size ? (
           <div className="flex justify-between gap-4">
-            <dt className="text-stone">Size</dt>
-            <dd className="text-right text-ink">{plan.size}</dd>
+            <dt>Size</dt>
+            <dd className="text-ink">{plan.size}</dd>
           </div>
-        )}
+        ) : null}
         <div className="flex justify-between gap-4">
-          <dt className="text-stone">Subjects</dt>
-          <dd className="text-right text-ink">{plan.subjects}</dd>
+          <dt>Subjects</dt>
+          <dd className="text-ink">{plan.subjects}</dd>
         </div>
         <div className="flex justify-between gap-4">
-          <dt className="text-stone">Paper</dt>
-          <dd className="text-right text-ink">{plan.paper}</dd>
+          <dt>Paper</dt>
+          <dd className="text-ink">{plan.paper}</dd>
         </div>
         <div className="flex justify-between gap-4">
-          <dt className="text-stone">Delivery</dt>
-          <dd className="text-right text-ink">{plan.delivery}</dd>
+          <dt>Delivery</dt>
+          <dd className="text-ink">{plan.delivery}</dd>
         </div>
       </dl>
-      <p className="mt-6 font-serif text-4xl text-ink">
-        {formatPrice(plan.price, plan.currency)}
-      </p>
-      <ul className="mt-6 space-y-2.5 border-t border-line pt-6 text-sm text-stone">
+
+      <ul className="mt-6 space-y-2.5 text-sm text-muted">
         {plan.features.map((feature) => (
-          <li key={feature} className="flex gap-3">
-            <span
-              aria-hidden="true"
-              className="mt-1.5 h-px w-4 shrink-0 bg-bronze"
-            />
+          <li key={feature} className="flex items-start gap-2.5">
+            <span aria-hidden="true" className="mt-0.5 text-accent">
+              ✓
+            </span>
             {feature}
           </li>
         ))}
       </ul>
-      <div className="mt-auto flex flex-col gap-2 pt-8">
-        <TrackClick
-          event="order_click"
-          params={{ source: "pricing", plan: plan.id }}
+
+      <div className="mt-8 flex flex-col gap-3 pt-2">
+        <Button
+          href={hasPaymentLink ? plan.paymentLink! : whatsappUrl(orderMessage)}
+          external
+          variant="primary"
+          className="w-full"
+          trackEvent={hasPaymentLink ? "payment_click" : "whatsapp_click"}
+          trackParams={{ plan: plan.id }}
         >
-          <Button href="/order" className="w-full">
-            Order This Sketch
-          </Button>
-        </TrackClick>
-        {plan.paymentLink && (
-          <TrackClick
-            event="payment_click"
-            params={{ source: "pricing", plan: plan.id }}
-          >
-            <Button
-              href={plan.paymentLink}
-              external
-              variant="secondary"
-              className="w-full"
-            >
-              Pay via Razorpay
-            </Button>
-          </TrackClick>
-        )}
-        <TrackClick
-          event="whatsapp_click"
-          params={{ source: "pricing", plan: plan.id }}
-        >
+          {hasPaymentLink ? "Pay Now" : "Order on WhatsApp"}
+        </Button>
+        {!hasPaymentLink ? (
           <Button
-            href={whatsappLinks.order(plan.title, plan.size)}
+            href={whatsappUrl(orderMessage)}
             external
-            variant="ghost"
+            variant="outline"
+            size="sm"
             className="w-full"
+            trackEvent="whatsapp_click"
+            trackParams={{ plan: plan.id }}
           >
-            Ask on WhatsApp
+            Ask About a Custom Portrait
           </Button>
-        </TrackClick>
+        ) : null}
       </div>
-    </article>
+    </div>
   );
 }

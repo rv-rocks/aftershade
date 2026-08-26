@@ -1,53 +1,70 @@
 "use client";
 
-import { useState } from "react";
-import type { FaqItem } from "@/types";
+import { useId, useState } from "react";
+import type { FAQItem } from "@/types";
+import { cn } from "@/lib/utils";
 
-export function FAQAccordion({ items }: { items: FaqItem[] }) {
+type FAQAccordionProps = {
+  items: FAQItem[];
+};
+
+export function FAQAccordion({ items }: FAQAccordionProps) {
   const [openId, setOpenId] = useState<string | null>(items[0]?.id ?? null);
+  const baseId = useId();
+
+  const toggle = (id: string) => {
+    setOpenId((current) => (current === id ? null : id));
+  };
 
   return (
-    <div className="border-t border-line">
+    <div className="divide-y divide-line border-y border-line">
       {items.map((item) => {
         const isOpen = openId === item.id;
+        const buttonId = `${baseId}-${item.id}-button`;
+        const panelId = `${baseId}-${item.id}-panel`;
         return (
-          <div key={item.id} className="border-b border-line">
+          <div key={item.id}>
             <h3>
               <button
+                id={buttonId}
                 type="button"
-                id={`faq-button-${item.id}`}
                 aria-expanded={isOpen}
-                aria-controls={`faq-panel-${item.id}`}
-                onClick={() => setOpenId(isOpen ? null : item.id)}
-                className="flex w-full items-center justify-between gap-4 py-5 text-left"
+                aria-controls={panelId}
+                onClick={() => toggle(item.id)}
+                className="flex w-full items-center justify-between gap-4 py-5 text-left font-display text-lg font-semibold text-ink transition-colors hover:text-accent"
               >
-                <span className="font-serif text-lg text-ink md:text-xl">
-                  {item.question}
-                </span>
-                <svg
-                  viewBox="0 0 24 24"
-                  className={`h-5 w-5 shrink-0 text-bronze transition-transform duration-300 ${
-                    isOpen ? "rotate-45" : ""
-                  }`}
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="1.5"
+                {item.question}
+                <span
                   aria-hidden="true"
+                  className={cn(
+                    "shrink-0 text-accent transition-transform duration-200",
+                    isOpen && "rotate-45"
+                  )}
                 >
-                  <path d="M12 5v14M5 12h14" strokeLinecap="round" />
-                </svg>
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="1.5"
+                    className="h-5 w-5"
+                  >
+                    <path d="M12 5v14M5 12h14" strokeLinecap="round" />
+                  </svg>
+                </span>
               </button>
             </h3>
             <div
-              id={`faq-panel-${item.id}`}
+              id={panelId}
               role="region"
-              aria-labelledby={`faq-button-${item.id}`}
+              aria-labelledby={buttonId}
               hidden={!isOpen}
-              className="pb-6"
+              className={cn(isOpen && "pb-5")}
             >
-              <p className="text-[15px] leading-relaxed text-stone">
-                {item.answer}
-              </p>
+              {isOpen ? (
+                <p className="max-w-prose text-pretty leading-relaxed text-muted">
+                  {item.answer}
+                </p>
+              ) : null}
             </div>
           </div>
         );

@@ -1,53 +1,35 @@
+import { whyChooseUs } from "@/data/site";
 import { SectionHeading } from "@/components/common/SectionHeading";
 import { PageContainer } from "@/components/layout/PageContainer";
 
-const reasons = [
-  {
-    number: "01",
-    title: "Drawn entirely by hand",
-    text: "Every sketch begins with a blank sheet and a pencil — no templates, no shortcuts, no mass production.",
-  },
-  {
-    number: "02",
-    title: "Made from your photo",
-    text: "Send your favourite photograph and it becomes a one-of-a-kind portrait that belongs to you.",
-  },
-  {
-    number: "03",
-    title: "A careful process",
-    text: "You review a digital preview before finalisation, so the result matches your expectations.",
-  },
-  {
-    number: "04",
-    title: "Made to be kept",
-    text: "Quality paper and safe packaging, so your sketch lasts for generations — not just seasons.",
-  },
-];
-
 export function WhyChooseUs() {
   return (
-    <section className="border-y border-line bg-paper py-16 md:py-24">
+    <section className="py-16 sm:py-24">
       <PageContainer>
         <SectionHeading
-          align="center"
           eyebrow="Why choose us"
-          title="The Care Behind Every Sketch"
-          description="A premium result comes from a simple, honest process."
+          title="Sketching That Feels Personal"
+          description="Not mass-produced prints. A true artist's hands, working from your memories."
         />
-        <div className="mt-12 grid gap-6 sm:grid-cols-2">
-          {reasons.map((reason) => (
-            <article
-              key={reason.number}
-              className="border border-line bg-cream p-8"
+        <div className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+          {whyChooseUs.map((item) => (
+            <div
+              key={item.title}
+              className="rounded-sm border border-line bg-white/60 p-6 shadow-soft"
             >
-              <p className="font-serif text-3xl text-bronze">{reason.number}</p>
-              <h3 className="mt-4 font-serif text-xl text-ink">
-                {reason.title}
+              <span
+                aria-hidden="true"
+                className="flex h-10 w-10 items-center justify-center rounded-full bg-accent-light text-lg text-accent"
+              >
+                ✦
+              </span>
+              <h3 className="mt-4 font-display text-xl font-semibold text-ink">
+                {item.title}
               </h3>
-              <p className="mt-3 text-sm leading-relaxed text-stone">
-                {reason.text}
+              <p className="mt-2 text-sm leading-relaxed text-muted">
+                {item.description}
               </p>
-            </article>
+            </div>
           ))}
         </div>
       </PageContainer>

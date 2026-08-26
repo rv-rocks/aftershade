@@ -1,26 +1,115 @@
-// Single source of truth for business information.
-// PLACEHOLDER: values marked below must be confirmed with the artist
-// before launch (see README.md "Content checklist").
-export const site = {
-  name: "Sketch Studio",
-  artistName: "Ananya Iyer",
-  tagline: "Handmade portraits from your favourite memories",
-  description:
-    "Custom handmade pencil sketches created from your favourite memories. Order portrait sketches, couple sketches, family sketches and pet portraits — drawn by hand and delivered to your door.",
-  siteUrl: "https://sketchstudio.example.com", // PLACEHOLDER: production domain
-  whatsappNumber: "+91 98765 43210", // PLACEHOLDER: real WhatsApp number
-  email: "hello@sketchstudio.example", // PLACEHOLDER: real email
-  instagramUrl: "https://www.instagram.com/sketchstudio", // PLACEHOLDER
-  instagramHandle: "@sketchstudio", // PLACEHOLDER
-  location: "Mumbai, India", // PLACEHOLDER: real location
-  tallyOrderFormUrl: "https://tally.so/r/YOUR_ORDER_FORM_ID", // PLACEHOLDER
-  tallyContactFormUrl: "https://tally.so/r/YOUR_CONTACT_FORM_ID", // PLACEHOLDER
-} as const;
+import type { NavLink, ProcessStep, SiteConfig } from "@/types";
 
-export const trustIndicators = [
+export const siteConfig: SiteConfig = {
+  // TODO: Replace instagramUrl and siteUrl with the real handles/domain before launch.
+  brandName: "Creative Portraits",
+  artistName: "Jenil Joshi & Vyom Patadiya",
+  tagline: "Made with Patience, Detail and Soul",
+  description:
+    "Handmade black and white charcoal portraits and original oil paintings, created from your photos with patience, detail and soul. Made in India.",
+  whatsappNumber: "919426415509",
+  whatsappNumberSecondary: "919558509999",
+  email: "aftershade15@gmail.com",
+  instagramUrl: "https://instagram.com/your-handle",
+  location: "Gujarat, India",
+  siteUrl: "https://example.com",
+};
+
+export const navLinks: NavLink[] = [
+  { label: "Gallery", href: "/gallery" },
+  { label: "Pricing", href: "/pricing" },
+  { label: "How It Works", href: "/how-it-works" },
+  { label: "About", href: "/about" },
+  { label: "Testimonials", href: "/testimonials" },
+  { label: "Blog", href: "/blog" },
+  { label: "FAQ", href: "/faq" },
+  { label: "Contact", href: "/contact" },
+];
+
+export const footerCategories: NavLink[] = [
+  { label: "Charcoal Portraits", href: "/gallery?category=charcoal" },
+  { label: "Paintings", href: "/gallery?category=painting" },
+];
+
+export const footerPages: NavLink[] = [
+  { label: "Home", href: "/" },
+  { label: "Gallery", href: "/gallery" },
+  { label: "Pricing", href: "/pricing" },
+  { label: "How It Works", href: "/how-it-works" },
+  { label: "About", href: "/about" },
+  { label: "Order", href: "/order" },
+  { label: "Testimonials", href: "/testimonials" },
+  { label: "Contact", href: "/contact" },
+  { label: "FAQ", href: "/faq" },
+  { label: "Blog", href: "/blog" },
+];
+
+export const trustIndicators: string[] = [
   "100% Handmade",
   "Premium Quality",
   "On-Time Delivery",
   "Safe Packaging",
   "Satisfaction Guaranteed",
-] as const;
+];
+
+export const processSteps: ProcessStep[] = [
+  {
+    number: "01",
+    title: "Send Your Photo",
+    description:
+      "Share a clear, well-lit reference photo of the subject you want portrayed.",
+  },
+  {
+    number: "02",
+    title: "Choose Style & Size",
+    description:
+      "Pick a charcoal portrait or an oil painting, in the size and finish that suits your space.",
+  },
+  {
+    number: "03",
+    title: "Make Payment",
+    description:
+      "Pay securely via a payment link after your order is confirmed.",
+  },
+  {
+    number: "04",
+    title: "Artwork in Progress",
+    description:
+      "The artists begin hand-drawing or hand-painting your portrait with care.",
+  },
+  {
+    number: "05",
+    title: "Preview & Approval",
+    description:
+      "You receive a preview and can request adjustments before finalizing.",
+  },
+  {
+    number: "06",
+    title: "Delivery",
+    description:
+      "Your finished artwork is carefully packaged and delivered to you.",
+  },
+];
+
+export const whyChooseUs: { title: string; description: string }[] = [
+  {
+    title: "Genuinely Handmade",
+    description:
+      "Every charcoal portrait and painting is made entirely by hand — never printed, filtered or AI-generated.",
+  },
+  {
+    title: "Attention to Detail",
+    description:
+      "Features, expressions and fine nuances are studied carefully so your portrait truly feels alive.",
+  },
+  {
+    title: "Personal Connection",
+    description:
+      "You work directly with the artists — discuss your vision, request changes and approve the final preview.",
+  },
+  {
+    title: "Made to Be Gifted",
+    description:
+      "Beautifully finished and safely packaged, ready to surprise someone you love.",
+  },
+];

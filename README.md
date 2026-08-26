@@ -1,93 +1,87 @@
 # Sketch Artist Website
 
-A premium, mobile-first website for a solo sketch artist. Built with
-Next.js (App Router), React, TypeScript, Tailwind CSS v4 and ESLint.
-Mostly static: business content lives in TypeScript data files, not a
-database.
+A premium, mobile-first marketing website for a solo sketch artist.
 
-The full implementation plan is in
-[`sketch_artist_website_implementation_plan.md`](sketch_artist_website_implementation_plan.md).
-Agent instructions are in [`AGENTS.md`](AGENTS.md).
+## Tech Stack
 
-## Quick start
+- Next.js 16 (App Router, React 19)
+- TypeScript
+- Tailwind CSS v4
+- ESLint
+- Deploy target: Vercel
+
+## Getting Started
 
 ```bash
 npm install
-cp .env.example .env.local   # then fill in values
-npm run dev                  # http://localhost:3000
+npm run dev
 ```
 
-Production:
+Open http://localhost:3000.
 
-```bash
-npm run build
-npm start
-```
+## Scripts
 
-## Pages
+- `npm run dev` — start development server
+- `npm run build` — production build
+- `npm run start` — start production server
+- `npm run lint` — ESLint
+- `npm run typecheck` — TypeScript type checking
+- `npm run generate:images` — regenerate placeholder SVG images
 
-| Page           | Route            |
-| -------------- | ---------------- |
-| Home           | `/`              |
-| Gallery        | `/gallery`       |
-| Pricing        | `/pricing`       |
-| How It Works   | `/how-it-works`  |
-| About          | `/about`         |
-| Order          | `/order`         |
-| Testimonials   | `/testimonials`  |
-| Contact        | `/contact`       |
-| FAQ            | `/faq`           |
-| Blog           | `/blog`          |
-| Blog article   | `/blog/[slug]`   |
-| Privacy Policy | `/privacy-policy`|
-| Terms          | `/terms`         |
+## Routes
 
-## Environment variables
+- `/` — Home
+- `/gallery` — Gallery with category filtering + lightbox
+- `/pricing` — Pricing packages
+- `/how-it-works` — Six-step process + photo guidance
+- `/about` — About the artist
+- `/order` — Order form (Tally embed)
+- `/testimonials` — Customer reviews
+- `/contact` — Contact information + form
+- `/faq` — FAQ accordion
+- `/blog` — Blog listing
+- `/blog/[slug]` — Blog articles
+- `/privacy-policy` — Privacy policy
+- `/terms` — Terms & conditions
 
-See `.env.example`. The only variable is:
+## Configuration
 
-- `NEXT_PUBLIC_GA_ID` — Google Analytics 4 measurement ID. Leave empty to
-  disable analytics.
+Copy `.env.example` to `.env.local` and fill in real values:
 
-All other business values (phone, email, Tally forms, site URL) live in
-`data/site.ts` so there is a single source of truth.
+- `NEXT_PUBLIC_GA_ID` — Google Analytics Measurement ID
+- `NEXT_PUBLIC_TALLY_ORDER_URL` — Tally order form URL
 
-## Integrations
+## Content
 
-- **Tally** — order and contact forms are embedded via
-  `components/tally/TallyEmbed.tsx`. Set the real form URLs in
-  `data/site.ts` (`tallyOrderFormUrl`, `tallyContactFormUrl`).
-- **WhatsApp** — `lib/whatsapp.ts` builds `wa.me` links from the number in
-  `data/site.ts`. Never duplicate the number in components.
-- **Razorpay** — V1 uses Payment Links only. Add links to
-  `paymentLink` in `data/pricing.ts`. No secrets in frontend code.
+All business content lives in static TypeScript data files in `data/`:
 
-## Content checklist (replace before launch)
+- `data/site.ts` — brand, contact details, trust indicators, process steps
+- `data/artworks.ts` — artwork items and categories
+- `data/pricing.ts` — pricing plans, features, optional payment links
+- `data/testimonials.ts` — customer reviews
+- `data/faq.ts` — FAQ items
+- `data/blog.ts` — blog articles
 
-Everything marked `PLACEHOLDER` in the code must be replaced:
+## Before Launch
 
-- [ ] Brand/artist name, domain, WhatsApp number, email, Instagram,
-      location — `data/site.ts`
-- [ ] Real artwork images — `public/images/artworks/**` (regenerate
-      placeholders with `node scripts/generate-placeholders.mjs` only if
-      you need to reset them)
-- [ ] Real hero, artist and blog images — `public/images/**`
-- [ ] Image alt text — `data/artworks.ts`, `data/blog.ts`
-- [ ] Actual prices and delivery times — `data/pricing.ts`
-- [ ] Razorpay payment links (test mode first) — `data/pricing.ts`
-- [ ] Real testimonials only — `data/testimonials.ts`
-- [ ] Tally form URLs — `data/site.ts`
-- [ ] Real statistics — `app/about/page.tsx`
-- [ ] Legal review of privacy policy and terms —
-      `app/privacy-policy/page.tsx`, `app/terms/page.tsx`
-- [ ] Google Analytics ID — `.env.local`
+- [ ] Replace all placeholder images in `public/images/` with the artist's real work
+- [ ] Confirm artist name, WhatsApp number, email, Instagram and location in `data/site.ts`
+- [ ] Confirm real pricing and delivery timelines in `data/pricing.ts`
+- [ ] Collect and add genuine customer reviews to `data/testimonials.ts`
+- [ ] Configure the Tally order form and set `NEXT_PUBLIC_TALLY_ORDER_URL`
+- [ ] Create Razorpay payment links and add them to pricing plans
+- [ ] Set `NEXT_PUBLIC_GA_ID` in `.env.local`
 
-## Deployment (Vercel)
+## Design System
 
-1. Push the repository to GitHub.
-2. Import the project in Vercel (framework preset: Next.js).
-3. Set `NEXT_PUBLIC_GA_ID` in the Vercel environment variables.
-4. Connect the custom domain and verify DNS.
-5. Verify in production: sitemap (`/sitemap.xml`), robots
-   (`/robots.txt`), analytics, WhatsApp links, Tally forms and payment
-   links.
+Design tokens (colors, fonts, shadows) are defined in `app/globals.css` via Tailwind v4 `@theme`:
+
+- Background: `#F8F5EF` (`bg-cream`)
+- Primary text: `#171717` (`text-ink`)
+- Secondary text: `#5E5A54` (`text-muted`)
+- Border: `#DDD7CE` (`border-line`)
+- Accent: `#B28A58` (`text-accent` / `bg-accent`)
+- Light accent: `#E9DFD0` (`bg-accent-light`)
+- Dark section: `#171717` (`bg-dark`)
+
+Fonts: Cormorant Garamond (display serif), Inter (body), Dancing Script (decorative accents).

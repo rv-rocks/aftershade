@@ -1,39 +1,40 @@
 import Image from "next/image";
 import Link from "next/link";
-import { formatDate } from "@/lib/utils";
 import type { BlogPost } from "@/types";
+import { cn } from "@/lib/utils";
 
-export function BlogCard({ post }: { post: BlogPost }) {
+type BlogCardProps = {
+  post: BlogPost;
+  className?: string;
+};
+
+export function BlogCard({ post, className }: BlogCardProps) {
   return (
-    <article className="group flex h-full flex-col border border-line bg-paper">
-      <Link
-        href={`/blog/${post.slug}`}
-        className="flex h-full flex-col"
-      >
-        <div className="relative aspect-[16/10] overflow-hidden border-b border-line">
-          <Image
-            src={post.image}
-            alt={post.imageAlt}
-            fill
-            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-            className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
-          />
-        </div>
-        <div className="flex flex-1 flex-col p-6">
-          <p className="text-xs uppercase tracking-[0.15em] text-stone">
-            {formatDate(post.date)} · {post.readMinutes} min read
-          </p>
-          <h2 className="mt-3 font-serif text-2xl leading-snug text-ink transition-colors group-hover:text-bronze">
-            {post.title}
-          </h2>
-          <p className="mt-3 text-sm leading-relaxed text-stone">
-            {post.description}
-          </p>
-          <span className="mt-auto pt-5 text-sm font-medium text-ink">
-            Read article →
-          </span>
-        </div>
-      </Link>
-    </article>
+    <Link
+      href={`/blog/${post.slug}`}
+      className={cn("group block", className)}
+      aria-label={post.title}
+    >
+      <div className="relative aspect-[16/9] w-full overflow-hidden rounded-sm bg-accent-light shadow-soft">
+        <Image
+          src={post.image}
+          alt={post.imageAlt}
+          fill
+          sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+          className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+        />
+      </div>
+      <div className="mt-4">
+        <p className="flex items-center gap-3 text-xs uppercase tracking-widest text-muted">
+          <span>{post.category}</span>
+          <span aria-hidden="true" className="text-line">·</span>
+          <time dateTime={post.date}>{post.readingTime}</time>
+        </p>
+        <h3 className="mt-2 font-display text-xl font-semibold leading-snug text-ink transition-colors group-hover:text-accent">
+          {post.title}
+        </h3>
+        <p className="mt-2 line-clamp-2 text-sm text-muted">{post.excerpt}</p>
+      </div>
+    </Link>
   );
 }

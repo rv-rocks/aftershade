@@ -1,28 +1,39 @@
-import { site } from "@/data/site";
+import { siteConfig } from "@/data/site";
 
-function buildWhatsAppUrl(message: string): string {
-  const digits = site.whatsappNumber.replace(/\D/g, "");
+/**
+ * Build a wa.me link with a prefilled message for the artist's WhatsApp
+ * number. The number always comes from data/site.ts — never duplicate it.
+ */
+export function whatsappUrl(message: string): string {
+  const digits = siteConfig.whatsappNumber.replace(/\D/g, "");
   return `https://wa.me/${digits}?text=${encodeURIComponent(message)}`;
 }
 
-function orderMessage(planTitle?: string, planSize?: string): string {
-  return [
-    "Hi, I would like to order a custom pencil sketch.",
-    "",
-    `Sketch Type: ${planTitle ?? ""}`,
-    `Size: ${planSize ?? ""}`,
-    "Number of Subjects:",
-  ].join("\n");
-}
+export const whatsappMessages = {
+  order: `Hi, I would like to order a custom charcoal portrait or painting.
 
-export const whatsappLinks = {
-  order: (planTitle?: string, planSize?: string) =>
-    buildWhatsAppUrl(orderMessage(planTitle, planSize)),
-  chat: () =>
-    buildWhatsAppUrl(
-      "Hi! I have a question about ordering a custom sketch.",
-    ),
-  customSketch: () =>
-    buildWhatsAppUrl("Hi, I would like to ask about a custom sketch."),
-  question: () => buildWhatsAppUrl("Hi, I have a question."),
-};
+Artwork Type:
+Size:
+Number of Subjects:`,
+  chat: "Hi, I would like to chat with the artists about your portraits and paintings.",
+  custom: "Hi, I would like to ask about a custom portrait or painting.",
+  question: "Hi, I have a question about your portraits and paintings.",
+} as const;
+
+export type WhatsappLabel =
+  | "Order on WhatsApp"
+  | "Chat With Artist"
+  | "Ask About Custom Sketch"
+  | "Ask a Question";
+
+export function orderOnWhatsapp(
+  planTitle?: string,
+  size?: string,
+  subjects?: string
+): string {
+  if (!planTitle) return whatsappMessages.order;
+  return `Hi, I would like to order a ${planTitle}.
+
+Size: ${size ?? "Please suggest"}
+Number of Subjects: ${subjects ?? "Please suggest"}`;
+}

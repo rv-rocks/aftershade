@@ -1,29 +1,47 @@
 import type { Metadata } from "next";
-import { PageHero } from "@/components/layout/PageHero";
-import { PageContainer } from "@/components/layout/PageContainer";
-import { GalleryClient } from "@/components/artwork/GalleryClient";
-import { PageTracker } from "@/components/analytics/PageTracker";
+import { artworks, categories } from "@/data/artworks";
+import { ArtworkGrid } from "@/components/artwork/ArtworkGrid";
+import { PageHeader } from "@/components/layout/PageHeader";
+import { CTASection } from "@/components/layout/CTASection";
 
 export const metadata: Metadata = {
   title: "Gallery",
   description:
-    "Browse handmade pencil portraits, couple sketches, family sketches, pet portraits and color sketches.",
+    "Browse handmade black and white charcoal portraits and original oil paintings from Creative Portraits.",
+  alternates: { canonical: "/gallery" },
+  openGraph: {
+    title: "Gallery | Creative Portraits",
+    description:
+      "Handmade charcoal portraits and original oil paintings made in India.",
+  },
 };
 
-export default function GalleryPage() {
+export default async function GalleryPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ category?: string }>;
+}) {
+  const { category = "all" } = await searchParams;
+
   return (
     <>
-      <PageHero
+      <PageHeader
+        eyebrow="The portfolio"
         title="Gallery"
-        description="A selection of sketches drawn by hand — portraits, couples, families, pets and more. Each piece starts as a photograph and ends as a keepsake."
-        crumbs={[{ label: "Home", href: "/" }, { label: "Gallery" }]}
+        description="A glimpse of our portraits and paintings. Click any artwork to view it up close."
+        breadcrumbs={[{ label: "Home", href: "/" }, { label: "Gallery" }]}
       />
-      <PageTracker event="gallery_view" />
-      <section className="bg-cream py-12 md:py-16">
-        <PageContainer>
-          <GalleryClient />
-        </PageContainer>
+      <section className="py-12 sm:py-16">
+        <ArtworkGrid
+          artworks={artworks}
+          categories={categories}
+          initialCategory={category}
+        />
       </section>
+      <CTASection
+        title="Have a Photo in Mind?"
+        description="Send it over and get a one-of-a-kind portrait or painting of your own."
+      />
     </>
   );
 }

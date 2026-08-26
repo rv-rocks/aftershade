@@ -1,52 +1,40 @@
 import type { Metadata } from "next";
-import { PageHero } from "@/components/layout/PageHero";
-import { PageContainer } from "@/components/layout/PageContainer";
+import { faqItems } from "@/data/faq";
+import { PageHeader } from "@/components/layout/PageHeader";
+import { CTASection } from "@/components/layout/CTASection";
 import { FAQAccordion } from "@/components/faq/FAQAccordion";
-import { Button } from "@/components/common/Button";
-import { CtaSection } from "@/components/common/CtaSection";
-import { faqs } from "@/data/faq";
-import { whatsappLinks } from "@/lib/whatsapp";
+import { PageContainer } from "@/components/layout/PageContainer";
 
 export const metadata: Metadata = {
   title: "FAQ",
   description:
-    "Answers to common questions about ordering custom pencil sketches — photos, delivery, payment, packaging and more.",
+    "Answers to the most common questions about ordering custom charcoal portraits and paintings, pricing, delivery, payments and more.",
+  alternates: { canonical: "/faq" },
+  openGraph: {
+    title: "FAQ | Creative Portraits",
+    description: "Common questions about custom charcoal portrait and painting orders.",
+  },
 };
 
-export default function FaqPage() {
+export default function FAQPage() {
   return (
     <>
-      <PageHero
+      <PageHeader
+        eyebrow="Questions & answers"
         title="Frequently Asked Questions"
-        description="Everything you need to know before ordering a custom sketch."
-        crumbs={[{ label: "Home", href: "/" }, { label: "FAQ" }]}
+        description="Everything you might want to know before placing your order. Still curious? Just ask on WhatsApp."
+        breadcrumbs={[{ label: "Home", href: "/" }, { label: "FAQ" }]}
       />
-      <section className="bg-cream py-12 md:py-16">
-        <PageContainer size="narrow">
-          <FAQAccordion items={faqs} />
-          <div className="mt-10 flex flex-col gap-3 sm:flex-row">
-            <Button href="/order">Order Your Sketch</Button>
-            <Button
-              href={whatsappLinks.question()}
-              external
-              variant="secondary"
-            >
-              Ask on WhatsApp
-            </Button>
-          </div>
+
+      <section className="py-12 sm:py-16">
+        <PageContainer size="md">
+          <FAQAccordion items={faqItems} />
         </PageContainer>
       </section>
-      <CtaSection
-        title="Still have a question?"
-        description="Message us directly — we reply quickly."
-        primary={{
-          label: "Chat on WhatsApp",
-          href: whatsappLinks.chat(),
-          external: true,
-          event: "whatsapp_click",
-          params: { source: "faq_cta" },
-        }}
-        secondary={{ label: "Contact Page", href: "/contact" }}
+
+      <CTASection
+        title="Still Have a Question?"
+        description="Message the artists directly and get a personal answer."
       />
     </>
   );

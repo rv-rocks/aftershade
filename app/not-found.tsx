@@ -3,17 +3,21 @@ import { PageContainer } from "@/components/layout/PageContainer";
 
 export default function NotFound() {
   return (
-    <PageContainer className="flex min-h-[60vh] flex-col items-center justify-center py-24 text-center">
-      <p className="font-script text-3xl text-bronze">Oops</p>
-      <h1 className="mt-3 font-serif text-4xl text-ink md:text-5xl">
-        Page not found
+    <PageContainer size="md" className="py-24 text-center sm:py-32">
+      <p className="font-script text-3xl text-accent">Oops</p>
+      <h1 className="mt-2 font-display text-5xl font-semibold text-ink">
+        Page Not Found
       </h1>
-      <p className="mt-4 max-w-md leading-relaxed text-stone">
-        The page you’re looking for doesn’t exist or has been moved.
+      <p className="mx-auto mt-4 max-w-md text-pretty text-muted">
+        The page you&apos;re looking for doesn&apos;t exist or may have moved.
+        Let&apos;s get you back to the gallery.
       </p>
-      <Button href="/" className="mt-8">
-        Back to Home
-      </Button>
+      <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
+        <Button href="/">Back to Home</Button>
+        <Button href="/gallery" variant="outline">
+          View Gallery
+        </Button>
+      </div>
     </PageContainer>
   );
 }

@@ -1,90 +1,68 @@
 import type { Metadata } from "next";
-import { PageHero } from "@/components/layout/PageHero";
+import { siteConfig } from "@/data/site";
+import { PageHeader } from "@/components/layout/PageHeader";
 import { PageContainer } from "@/components/layout/PageContainer";
-import { site } from "@/data/site";
 
-// PLACEHOLDER legal text — have it reviewed for the actual business
-// before launch.
 export const metadata: Metadata = {
   title: "Privacy Policy",
   description:
-    "How your information is collected, used and protected when you order a custom sketch.",
+    "How the sketch studio collects, uses and protects your personal information.",
+  alternates: { canonical: "/privacy-policy" },
 };
-
-const sections = [
-  {
-    heading: "Information We Collect",
-    body: "When you place an order or contact us, we collect the details you provide: your name, WhatsApp number, email address, delivery address and the photographs you send us for your sketch. We also collect basic analytics data (such as pages visited) through Google Analytics.",
-  },
-  {
-    heading: "How We Use Your Information",
-    body: "Your details are used to create and deliver your sketch, communicate with you about your order, and process payments. The photographs you send are used solely to create your commissioned artwork and are not used for any other purpose.",
-  },
-  {
-    heading: "Payments",
-    body: "Payments are processed by Razorpay. We never see or store your card numbers, UPI credentials or other payment details. Razorpay’s own privacy policy applies to that transaction.",
-  },
-  {
-    heading: "WhatsApp Communication",
-    body: "Order updates and previews are shared through WhatsApp. By providing your number, you agree to receive messages related to your order.",
-  },
-  {
-    heading: "Your Photographs",
-    body: "You retain all rights to the photographs you send us. We do not publish customer photographs without your permission. If you would like your finished sketch removed from our gallery or website, contact us and we will take it down.",
-  },
-  {
-    heading: "Analytics",
-    body: "We use Google Analytics to understand how visitors use the website. This may include cookies and similar technologies. You can opt out of Google Analytics through the browser options or Google’s advertising settings.",
-  },
-  {
-    heading: "Data Retention",
-    body: "Order information is retained only as long as needed to fulfil your order and meet any legal obligations. Photographs are deleted after your sketch is delivered unless you ask us to keep them.",
-  },
-  {
-    heading: "Your Rights",
-    body: "You may request a copy of the personal data we hold about you, or ask us to correct or delete it, by contacting us using the details below.",
-  },
-  {
-    heading: "Changes to This Policy",
-    body: "We may update this policy from time to time. The latest version will always be available on this page.",
-  },
-];
 
 export default function PrivacyPolicyPage() {
   return (
     <>
-      <PageHero
+      <PageHeader
         title="Privacy Policy"
-        description={`How ${site.name} handles your information.`}
-        crumbs={[
-          { label: "Home", href: "/" },
-          { label: "Privacy Policy" },
-        ]}
+        breadcrumbs={[{ label: "Home", href: "/" }, { label: "Privacy Policy" }]}
       />
-      <section className="bg-cream py-12 md:py-16">
-        <PageContainer size="narrow" className="space-y-8">
-          {sections.map((section) => (
-            <div key={section.heading}>
-              <h2 className="font-serif text-2xl text-ink">
-                {section.heading}
-              </h2>
-              <p className="mt-3 text-[15px] leading-relaxed text-stone">
-                {section.body}
-              </p>
-            </div>
-          ))}
-          <p className="text-sm text-stone">
-            Questions about this policy? Email{" "}
-            <a
-              href={`mailto:${site.email}`}
-              className="font-medium text-ink underline underline-offset-4 transition hover:text-bronze"
-            >
-              {site.email}
-            </a>
-            .
+
+      <PageContainer size="md" className="py-12 sm:py-16">
+        <div className="space-y-6 text-muted">
+          <p className="text-sm text-muted">
+            Last updated: January 2026
           </p>
-        </PageContainer>
-      </section>
+          <h2 className="font-display text-2xl font-semibold text-ink">
+            Overview
+          </h2>
+          <p>
+            This privacy policy explains what information is collected when you
+            visit this website or place an order, and how that information is
+            used. This is a template policy and should be reviewed by the
+            artist before going live.
+          </p>
+          <h2 className="font-display text-2xl font-semibold text-ink">
+            Information We Collect
+          </h2>
+          <p>
+            When you place an order or send a message, you may share your name,
+            email address, phone number and reference photos. Photos are used
+            only to create your requested sketch and are not published or shared.
+          </p>
+          <h2 className="font-display text-2xl font-semibold text-ink">
+            Payments
+          </h2>
+          <p>
+            Payments are processed by Razorpay. We do not store or handle your
+            card details on this website. Payment data is subject to the privacy
+            policy of Razorpay.
+          </p>
+          <h2 className="font-display text-2xl font-semibold text-ink">
+            Analytics
+          </h2>
+          <p>
+            This website may use Google Analytics to understand how visitors use
+            the site. This data is anonymized and used to improve the website.
+          </p>
+          <h2 className="font-display text-2xl font-semibold text-ink">
+            Contact
+          </h2>
+          <p>
+            For any privacy questions, contact us at {siteConfig.email}.
+          </p>
+        </div>
+      </PageContainer>
     </>
   );
 }

@@ -1,20 +1,13 @@
-export type ArtworkCategory =
-  | "pencil"
-  | "couple"
-  | "family"
-  | "pet"
-  | "celebrity"
-  | "color";
-
-export type ArtworkCategoryFilter = "all" | ArtworkCategory;
+export type Category = "charcoal" | "painting";
 
 export type Artwork = {
   id: string;
   title: string;
-  category: ArtworkCategory;
+  category: Category;
   image: string;
   alt: string;
-  featured: boolean;
+  featured?: boolean;
+  description?: string;
 };
 
 export type PricingPlan = {
@@ -22,7 +15,6 @@ export type PricingPlan = {
   title: string;
   size?: string;
   price: number;
-  currency: string;
   subjects: string;
   paper: string;
   delivery: string;
@@ -34,30 +26,56 @@ export type PricingPlan = {
 export type Testimonial = {
   id: string;
   name: string;
-  location?: string;
   rating: number;
   review: string;
-  artworkImage?: string;
+  location?: string;
+  artwork?: string;
+  artworkAlt?: string;
 };
 
-export type FaqItem = {
+export type FAQItem = {
   id: string;
   question: string;
   answer: string;
 };
 
-export type BlogSection =
-  | { type: "paragraph"; text: string }
-  | { type: "heading"; text: string }
-  | { type: "list"; items: string[] };
+export type BlogBlock =
+  | { type: "p"; text: string }
+  | { type: "h2"; text: string }
+  | { type: "ul"; items: string[] };
 
 export type BlogPost = {
   slug: string;
   title: string;
-  description: string;
-  date: string;
-  readMinutes: number;
+  excerpt: string;
+  content: BlogBlock[];
   image: string;
   imageAlt: string;
-  content: BlogSection[];
+  date: string;
+  readingTime: string;
+  category: string;
+};
+
+export type SiteConfig = {
+  brandName: string;
+  artistName: string;
+  tagline: string;
+  description: string;
+  whatsappNumber: string;
+  whatsappNumberSecondary?: string;
+  email: string;
+  instagramUrl: string;
+  location: string;
+  siteUrl: string;
+};
+
+export type ProcessStep = {
+  number: string;
+  title: string;
+  description: string;
+};
+
+export type NavLink = {
+  label: string;
+  href: string;
 };

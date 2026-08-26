@@ -1,11 +1,18 @@
 import type { Metadata } from "next";
-import { Caveat, Inter, Playfair_Display } from "next/font/google";
-import "./globals.css";
+import { Cormorant_Garamond, Dancing_Script, Inter } from "next/font/google";
+import { siteConfig } from "@/data/site";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
-import { GoogleAnalytics } from "@/components/analytics/GoogleAnalytics";
-import { JsonLd } from "@/components/seo/JsonLd";
-import { site } from "@/data/site";
+import { Analytics } from "@/components/common/Analytics";
+import "./globals.css";
+
+const cormorant = Cormorant_Garamond({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  style: ["normal", "italic"],
+  variable: "--font-cormorant",
+  display: "swap",
+});
 
 const inter = Inter({
   subsets: ["latin"],
@@ -13,92 +20,59 @@ const inter = Inter({
   display: "swap",
 });
 
-const playfair = Playfair_Display({
+const dancing = Dancing_Script({
   subsets: ["latin"],
-  variable: "--font-playfair",
-  display: "swap",
-});
-
-const caveat = Caveat({
-  subsets: ["latin"],
-  variable: "--font-caveat",
+  variable: "--font-dancing",
   display: "swap",
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL(site.siteUrl),
+  metadataBase: new URL(siteConfig.siteUrl),
   title: {
-    default: `${site.name} — Custom Pencil Portrait Sketches`,
-    template: `%s | ${site.name}`,
+    default: `Painting & Black & White Portraits | ${siteConfig.brandName}`,
+    template: `%s | ${siteConfig.brandName}`,
   },
-  description: site.description,
+  description: siteConfig.description,
+  alternates: {
+    canonical: "/",
+  },
   openGraph: {
     type: "website",
     locale: "en_IN",
-    url: site.siteUrl,
-    siteName: site.name,
-    title: `${site.name} — Custom Pencil Portrait Sketches`,
-    description: site.description,
-    images: [
-      {
-        url: "/images/og/social-card.svg",
-        width: 1200,
-        height: 630,
-        alt: site.name,
-      },
-    ],
+    url: siteConfig.siteUrl,
+    siteName: siteConfig.brandName,
+    title: `Painting & Black & White Portraits | ${siteConfig.brandName}`,
+    description: siteConfig.description,
   },
-  twitter: {
-    card: "summary_large_image",
-    title: `${site.name} — Custom Pencil Portrait Sketches`,
-    description: site.description,
-    images: ["/images/og/social-card.svg"],
+  robots: {
+    index: true,
+    follow: true,
   },
-};
-
-const personSchema = {
-  "@context": "https://schema.org",
-  "@type": "Person",
-  name: site.artistName,
-  jobTitle: "Sketch Artist",
-  url: site.siteUrl,
-  image: `${site.siteUrl}/images/artist/artist-portrait.svg`,
-  sameAs: [site.instagramUrl],
-  knowsAbout: ["Pencil portraiture", "Custom sketches", "Portrait drawing"],
-};
-
-const websiteSchema = {
-  "@context": "https://schema.org",
-  "@type": "WebSite",
-  name: site.name,
-  url: site.siteUrl,
-  description: site.description,
-  publisher: { "@type": "Person", name: site.artistName },
 };
 
 export default function RootLayout({
   children,
-}: Readonly<{
+}: {
   children: React.ReactNode;
-}>) {
+}) {
   return (
     <html
       lang="en"
-      className={`${inter.variable} ${playfair.variable} ${caveat.variable}`}
+      className={`${cormorant.variable} ${inter.variable} ${dancing.variable} h-full antialiased`}
     >
-      <body className="font-sans antialiased">
-        <GoogleAnalytics />
-        <JsonLd data={personSchema} />
-        <JsonLd data={websiteSchema} />
+      <body className="flex min-h-full flex-col">
         <a
-          href="#main"
-          className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:bg-ink focus:px-4 focus:py-2 focus:text-cream"
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-sm focus:bg-accent focus:px-4 focus:py-2 focus:text-white"
         >
           Skip to content
         </a>
         <Header />
-        <main id="main">{children}</main>
+        <main id="main-content" className="flex-1">
+          {children}
+        </main>
         <Footer />
+        <Analytics />
       </body>
     </html>
   );

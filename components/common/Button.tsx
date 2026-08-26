@@ -1,70 +1,120 @@
+"use client";
+
+import Link from "next/link";
+import type { ComponentProps } from "react";
 import { cn } from "@/lib/utils";
+import { track, type AnalyticsEvent } from "@/lib/analytics";
 
-type ButtonVariant = "primary" | "secondary" | "accent" | "outline-light" | "ghost";
-type ButtonSize = "sm" | "md" | "lg";
+type Variant = "primary" | "accent" | "outline" | "ghost";
+type Size = "sm" | "md" | "lg";
 
-const variantClasses: Record<ButtonVariant, string> = {
-  primary: "bg-ink text-cream hover:bg-ink/85",
-  secondary:
-    "border border-ink/25 bg-transparent text-ink hover:border-ink hover:bg-ink/5",
-  accent: "bg-bronze text-white hover:bg-bronze/85",
-  "outline-light":
-    "border border-cream/40 bg-transparent text-cream hover:border-cream hover:bg-cream/10",
-  ghost: "text-ink underline underline-offset-4 hover:text-bronze",
+const baseStyles =
+  "inline-flex items-center justify-center gap-2 rounded-sm font-medium tracking-wide transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2";
+
+const variantStyles: Record<Variant, string> = {
+  primary: "bg-ink text-cream hover:bg-accent hover:text-white",
+  accent: "bg-accent text-white hover:bg-ink",
+  outline:
+    "border border-line bg-transparent text-ink hover:border-accent hover:text-accent",
+  ghost: "bg-transparent text-ink hover:text-accent",
 };
 
-const sizeClasses: Record<ButtonSize, string> = {
-  sm: "px-4 py-2 text-[13px]",
+const sizeStyles: Record<Size, string> = {
+  sm: "px-4 py-2 text-sm",
   md: "px-6 py-3 text-sm",
-  lg: "px-8 py-3.5 text-[15px]",
+  lg: "px-8 py-4 text-base",
 };
 
-interface ButtonProps {
-  href?: string;
-  external?: boolean;
-  variant?: ButtonVariant;
-  size?: ButtonSize;
+type TrackOptions = {
+  trackEvent?: AnalyticsEvent;
+  trackParams?: Record<string, string | number | boolean>;
+};
+
+type CommonProps = {
+  variant?: Variant;
+  size?: Size;
   className?: string;
   children: React.ReactNode;
-  onClick?: React.MouseEventHandler<HTMLAnchorElement | HTMLButtonElement>;
-  type?: "button" | "submit";
-  "aria-label"?: string;
-}
+} & TrackOptions;
 
-export function Button({
-  href,
-  external,
-  variant = "primary",
-  size = "md",
-  className,
-  children,
-  onClick,
-  type = "button",
-  "aria-label": ariaLabel,
-}: ButtonProps) {
+type ButtonAsLink = CommonProps & {
+  href: string;
+  external?: boolean;
+  onClick?: () => void;
+};
+
+type ButtonAsButton = CommonProps &
+  Omit<ComponentProps<"button">, "className" | "children"> & {
+    href?: undefined;
+    external?: undefined;
+  };
+
+export type ButtonProps = ButtonAsLink | ButtonAsButton;
+
+export function Button(props: ButtonProps) {
+  const { variant = "primary", size = "md", className, children } = props;
   const classes = cn(
-    "inline-flex items-center justify-center gap-2 font-sans font-medium tracking-wide transition-colors duration-200",
-    sizeClasses[size],
-    variantClasses[variant],
-    className,
+    baseStyles,
+    variantStyles[variant],
+    sizeStyles[size],
+    className
   );
 
-  if (href) {
+  const handleClick = (userOnClick?: () => void) => {
+    if (props.trackEvent) track(props.trackEvent, props.trackParams);
+    userOnClick?.();
+  };
+
+  if (props.href !== undefined) {
+    const { href, external = false, onClick, trackEvent: _e, trackParams: _p } =
+      props;
+    void _e;
+    void _p;
+    if (external) {
+      return (
+        <a
+          href={href}
+          target="_blank"
+          rel="noopener noreferrer"
+          className={classes}
+          onClick={() => handleClick(onClick)}
+        >
+          {children}
+        </a>
+      );
+    }
     return (
-      <a
-        href={href}
-        className={classes}
-        onClick={onClick}
-        aria-label={ariaLabel}
-        {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-      >
+      <Link href={href} className={classes} onClick={() => handleClick(onClick)}>
         {children}
-      </a>
+      </Link>
     );
   }
 
+  const {
+    variant: _variant,
+    size: _size,
+    className: _className,
+    children: _children,
+    trackEvent: _e,
+    trackParams: _p,
+    onClick,
+    ...buttonProps
+  } = props;
+  void _variant;
+  void _size;
+  void _className;
+  void _children;
+  void _e;
+  void _p;
   return (
-    <button type={type} className={classes} onClick={onClick} aria-label={ariaLabel}>
+    <button
+      className={classes}
+      onClick={(event) => {
+        if (props.trackEvent) track(props.trackEvent, props.trackParams);
+        onClick?.(event);
+      }}
+      {...buttonProps}
+    >
       {children}
     </button>
   );

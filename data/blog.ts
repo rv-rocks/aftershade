@@ -1,224 +1,201 @@
 import type { BlogPost } from "@/types";
 
-// Static blog content. Move to a CMS only when the content
-// volume justifies it.
 export const blogPosts: BlogPost[] = [
   {
     slug: "how-to-choose-the-perfect-photo-for-a-portrait-sketch",
     title: "How to Choose the Perfect Photo for a Portrait Sketch",
-    description:
-      "The right reference photo makes all the difference. Here is what to look for — and what to avoid — before ordering a portrait sketch.",
-    date: "2026-07-12",
-    readMinutes: 4,
-    image: "/images/blog/blog-photo-guide.svg",
-    imageAlt: "Placeholder blog image — a line drawing of a camera",
+    excerpt:
+      "The photo you choose decides how much personality and detail your sketch can carry. Here's how to pick a great reference photo.",
     content: [
       {
-        type: "paragraph",
-        text: "A portrait sketch is only as good as the photograph it is based on. The artist can interpret, refine and elevate a face, but certain details are impossible to recover from a poor reference. Choosing the right photo is the single biggest factor in how your final sketch turns out.",
+        type: "p",
+        text: "The single most important factor in a beautiful portrait sketch is the reference photo you provide. A good photo gives the artist the detail they need to capture expression, character and fine features.",
       },
-      { type: "heading", text: "What to look for" },
+      { type: "h2", text: "Look for a clear, sharp image" },
       {
-        type: "list",
-        items: [
-          "A clear, unobstructed face — nothing covering the eyes, nose or mouth",
-          "Good, even lighting with soft shadows rather than harsh glare",
-          "Sharp focus on the eyes, even if the background is slightly soft",
-          "A natural expression that feels like the person",
-          "A plain or simple background that does not distract",
-          "A high-resolution original, not a screenshot or a heavily filtered image",
-        ],
+        type: "p",
+        text: "Blurry or heavily compressed photos lose the fine detail that makes a pencil sketch feel alive. Choose the sharpest, highest-resolution photo you have of the subject.",
       },
-      { type: "heading", text: "What to avoid" },
+      { type: "h2", text: "Choose good, even lighting" },
       {
-        type: "list",
-        items: [
-          "Blurry or shaky photos, especially of the face",
-          "Faces hidden behind hands, phones, glasses reflections or objects",
-          "Strong backlighting that turns the face into a silhouette",
-          "Deep shadows covering half the face",
-          "Extreme close-ups that crop the head or neck awkwardly",
-          "Photos where the person is looking far away from the camera",
-        ],
+        type: "p",
+        text: "Soft, natural light that falls evenly on the face reveals the subtle tones and shading a graphite portrait needs. Avoid harsh shadows that hide half the face.",
       },
+      { type: "h2", text: "Keep the face unobstructed" },
       {
-        type: "paragraph",
-        text: "If you have several options, choose the one where the eyes are in focus and the lighting is even. A slightly older photo with good quality will always produce a better sketch than a sharp-looking but blurry or backlit image.",
+        type: "p",
+        text: "Avoid photos where the face is hidden behind objects, hats or heavy shadows. Sunglasses and low angles often hide the very features that make the sketch feel personal.",
       },
+      { type: "h2", text: "Send a few options" },
       {
-        type: "paragraph",
-        text: "Still unsure? Send us your top two or three photos on WhatsApp before ordering and we will recommend the best one for a sketch.",
+        type: "p",
+        text: "Not sure which photo is best? Send two or three good candidates. The artist can recommend the one that will translate into the strongest sketch.",
       },
     ],
+    image: "/images/blog/blog-1.svg",
+    imageAlt: "Illustration of choosing a clear reference photo for a pencil sketch",
+    date: "2026-01-10",
+    readingTime: "3 min read",
+    category: "Guides",
   },
   {
     slug: "5-tips-to-get-the-best-pencil-sketch",
     title: "5 Tips to Get the Best Pencil Sketch",
-    description:
-      "Five practical tips that improve the quality of your custom pencil sketch — from photo choice to how you frame the final piece.",
-    date: "2026-06-20",
-    readMinutes: 3,
-    image: "/images/blog/blog-tips.svg",
-    imageAlt: "Placeholder blog image — a line drawing of a pencil",
+    excerpt:
+      "Small choices make a big difference. These five tips will help you get a sketch you'll treasure for years.",
     content: [
       {
-        type: "paragraph",
-        text: "Ordering a custom pencil sketch is easy. Getting a sketch you will love for years takes a little thought. Here are five tips that consistently improve the final result.",
+        type: "p",
+        text: "Getting a pencil sketch that truly looks like your loved one comes down to a few simple choices. Here are five things that matter most.",
       },
-      { type: "heading", text: "1. Start with the best photo you have" },
       {
-        type: "paragraph",
-        text: "Spend ten minutes choosing the reference photo carefully. Clear eyes, even lighting and an unobstructed face matter more than the exact moment captured.",
+        type: "ul",
+        items: [
+          "Pick a photo where the subject is looking naturally at the camera.",
+          "Prefer a photo taken in daylight over a flash-heavy indoor shot.",
+          "Send the highest resolution version of the image you have.",
+          "Let the artist know what mood or emotion you want to capture.",
+          "Review the preview carefully and ask for any small changes early.",
+        ],
       },
-      { type: "heading", text: "2. Choose the size for where it will live" },
       {
-        type: "paragraph",
-        text: "A sketch on a desk looks different from one on a wall. If the piece will hang in a living room, A3 or A2 gives it presence. If it is a personal keepsake, A4 is intimate and lovely.",
-      },
-      { type: "heading", text: "3. Tell the artist what matters to you" },
-      {
-        type: "paragraph",
-        text: "A particular expression, an accessory, a background detail — mention it in your order. Small instructions help the artist prioritise what is meaningful to you.",
-      },
-      { type: "heading", text: "4. Use the preview step" },
-      {
-        type: "paragraph",
-        text: "You will receive a digital preview before finalisation. This is your chance to request small adjustments. Look at the preview on a phone and on a computer — details read differently on each.",
-      },
-      { type: "heading", text: "5. Frame it properly" },
-      {
-        type: "paragraph",
-        text: "A simple frame with a matte border makes a sketch feel like finished art. Keep it away from direct sunlight so the paper and graphite stay preserved for decades.",
+        type: "p",
+        text: "The more clearly you communicate, the closer the final sketch will match what you imagined. And remember — minor adjustments are free before finalization.",
       },
     ],
+    image: "/images/blog/blog-2.svg",
+    imageAlt: "Illustration of tips for getting the best pencil sketch",
+    date: "2026-01-18",
+    readingTime: "2 min read",
+    category: "Guides",
   },
   {
     slug: "pencil-vs-color-portraits",
     title: "Pencil vs Color Portraits: Which Should You Choose?",
-    description:
-      "Both mediums have their own charm. Here is how pencil and color portraits differ, and how to decide which suits your photo and your space.",
-    date: "2026-05-30",
-    readMinutes: 4,
-    image: "/images/blog/blog-pencil-color.svg",
-    imageAlt: "Placeholder blog image — pencil and color strokes",
+    excerpt:
+      "Both styles are beautiful, but they feel very different. Compare them to find the one that fits your space and your memories.",
     content: [
       {
-        type: "paragraph",
-        text: "Pencil portraits are the classic choice for a reason: graphite captures light, shadow and expression with a quiet, timeless elegance. Color portraits add warmth and vibrancy. Neither is better — they simply feel different.",
+        type: "p",
+        text: "Wondering whether to order a graphite portrait or a color sketch? Both are handmade works of art, but they suit different moods and spaces.",
       },
-      { type: "heading", text: "The pencil portrait" },
+      { type: "h2", text: "Pencil portraits" },
       {
-        type: "list",
+        type: "p",
+        text: "Pencil portraits are timeless and elegant. The focus stays on expression, form and shading, which makes them a classic choice for formal portraits and gifts.",
+      },
+      { type: "h2", text: "Color portraits" },
+      {
+        type: "p",
+        text: "Color sketches bring warmth and vibrancy. They're wonderful for capturing bright personalities, festive moments and the rich colors of a favourite photo.",
+      },
+      { type: "h2", text: "How to decide" },
+      {
+        type: "ul",
         items: [
-          "Timeless, editorial look that suits any interior",
-          "Excellent at rendering texture, hair and subtle expression",
-          "Works beautifully from black-and-white reference photos",
-          "Ages gracefully — graphite on good paper lasts generations",
+          "Choose pencil for a classic, gallery-like look.",
+          "Choose color for a lively, contemporary feel.",
+          "Think about where the sketch will hang in your home.",
+          "Match the style to the personality of the subject.",
         ],
-      },
-      { type: "heading", text: "The color portrait" },
-      {
-        type: "list",
-        items: [
-          "Warm, lively feel that matches colorful spaces",
-          "Great for capturing skin tones, clothing and backgrounds",
-          "A striking choice for gifts and wall statements",
-          "Best from well-lit, true-color reference photos",
-        ],
-      },
-      { type: "heading", text: "How to decide" },
-      {
-        type: "paragraph",
-        text: "If your photo is in black and white, or you want a classic keepsake, choose pencil. If your space is warm and colorful, or the subject's clothing and setting matter to you, choose color. When in doubt, message us with your photo and we will tell you honestly which medium it suits.",
       },
     ],
+    image: "/images/blog/blog-3.svg",
+    imageAlt: "Illustration comparing pencil and color portrait sketches",
+    date: "2026-02-02",
+    readingTime: "3 min read",
+    category: "Guides",
   },
   {
     slug: "how-a-portrait-sketch-is-made",
     title: "How a Portrait Sketch Is Made",
-    description:
-      "From the first line to the final preview — a look inside the process of turning a photograph into a hand-drawn portrait.",
-    date: "2026-05-10",
-    readMinutes: 5,
-    image: "/images/blog/blog-process.svg",
-    imageAlt: "Placeholder blog image — sketching process illustration",
+    excerpt:
+      "Ever wondered what goes into a handmade portrait? Here's a look at the process, from reference photo to finished artwork.",
     content: [
       {
-        type: "paragraph",
-        text: "Every custom sketch follows the same careful sequence. Knowing the process makes it easier to understand what happens after you place an order — and why each step, including the preview, exists.",
+        type: "p",
+        text: "Every handmade sketch begins with a conversation and ends with a carefully packaged artwork. Here's what happens in between.",
       },
-      { type: "heading", text: "1. Reference review" },
+      { type: "h2", text: "Studying the reference" },
       {
-        type: "paragraph",
-        text: "The photo is reviewed for clarity, lighting and composition. If anything is unclear, the artist asks for an alternative before starting.",
+        type: "p",
+        text: "The artist studies your photo closely — the proportions, the light, the expression — before a single line is drawn.",
       },
-      { type: "heading", text: "2. Composition" },
+      { type: "h2", text: "Blocking in the structure" },
       {
-        type: "paragraph",
-        text: "Light construction lines place the head, shoulders and proportions on the paper. This stage decides where the eyes sit and how the face fills the frame.",
+        type: "p",
+        text: "Light construction lines map out the face and features. This is the careful foundation that keeps the likeness accurate.",
       },
-      { type: "heading", text: "3. Structure and features" },
+      { type: "h2", text: "Building tone and detail" },
       {
-        type: "paragraph",
-        text: "Eyes, nose, mouth and hair are drawn with increasing precision. The likeness is built here — feature by feature, checked against the reference repeatedly.",
+        type: "p",
+        text: "Layer by layer, the artist builds up graphite tones, deepens shadows and refines fine details until the portrait feels complete.",
       },
-      { type: "heading", text: "4. Shading and texture" },
+      { type: "h2", text: "Preview, approval and delivery" },
       {
-        type: "paragraph",
-        text: "Graphite layers create depth: skin tones, hair texture, clothing and background. This is the stage where a drawing becomes a portrait.",
-      },
-      { type: "heading", text: "5. Preview and approval" },
-      {
-        type: "paragraph",
-        text: "A digital preview is shared with you. Small adjustments are made until you are happy with the likeness.",
-      },
-      { type: "heading", text: "6. Finishing and packaging" },
-      {
-        type: "paragraph",
-        text: "Final details are cleaned up, the paper is protected with rigid backing and corner guards, and the sketch is sealed for delivery.",
+        type: "p",
+        text: "You get a preview, request any tweaks, and once approved, the finished sketch is packaged safely and sent to you.",
       },
     ],
+    image: "/images/blog/blog-4.svg",
+    imageAlt: "Illustration of the process of making a handmade portrait sketch",
+    date: "2026-02-14",
+    readingTime: "4 min read",
+    category: "Behind the Art",
   },
   {
     slug: "best-gift-ideas-for-birthdays-and-anniversaries",
     title: "Best Gift Ideas for Birthdays and Anniversaries",
-    description:
-      "Gifts people actually keep. Why a handmade sketch of a person, a pet or a couple outperforms the usual options on special days.",
-    date: "2026-04-18",
-    readMinutes: 3,
-    image: "/images/blog/blog-gifts.svg",
-    imageAlt: "Placeholder blog image — a gift sketch illustration",
+    excerpt:
+      "Looking for a gift that feels personal? A handmade sketch of a treasured memory is hard to beat. Here are ideas for every occasion.",
     content: [
       {
-        type: "paragraph",
-        text: "The best gifts are personal. A handmade sketch is personal by definition — it is a portrait of the person you are giving it to, drawn from a memory they care about.",
+        type: "p",
+        text: "The best gifts are the ones that feel personal. A handmade sketch turns a favourite memory into something you can hold forever.",
       },
-      { type: "heading", text: "Why a sketch makes a great gift" },
+      { type: "h2", text: "For parents and grandparents" },
       {
-        type: "list",
-        items: [
-          "It is unique — no two sketches are ever the same",
-          "It lasts: quality paper and graphite endure for decades",
-          "It works for birthdays, anniversaries, weddings and farewells",
-          "Pet portraits are a surprising favourite with animal lovers",
-          "The unboxing moment is part of the gift",
-        ],
+        type: "p",
+        text: "A family portrait or a sketch of the couple together makes a heartfelt birthday gift that celebrates the people who matter most.",
       },
-      { type: "heading", text: "What to order for whom" },
+      { type: "h2", text: "For partners" },
       {
-        type: "list",
-        items: [
-          "For a partner: a couple sketch from your favourite photo together",
-          "For a parent: a pencil portrait that captures their expression",
-          "For a family: a group sketch for the living room wall",
-          "For an animal lover: a pet portrait with personality",
-          "For a friend: a single portrait or a color sketch for warmth",
-        ],
+        type: "p",
+        text: "Anniversary couple sketches capture a moment from your story — a favourite trip, a wedding photo, or just a happy day together.",
       },
+      { type: "h2", text: "For pet lovers" },
       {
-        type: "paragraph",
-        text: "A note of advice: order a little ahead of the date. Sketches take several days, and a gift that arrives on time beats a beautiful one that arrives late.",
+        type: "p",
+        text: "Pet portraits are a beautiful way to remember a beloved companion. They make touching sympathy gifts and playful birthday surprises.",
+      },
+      { type: "h2", text: "Plan ahead" },
+      {
+        type: "p",
+        text: "Sketches take a few days to create, so order at least a week before your occasion. Unsure about the size or style? Just message us and we'll help you decide.",
       },
     ],
+    image: "/images/blog/blog-5.svg",
+    imageAlt: "Illustration of handmade sketch gift ideas for birthdays and anniversaries",
+    date: "2026-02-25",
+    readingTime: "3 min read",
+    category: "Gifting",
   },
 ];
+
+export function getAllPosts(): BlogPost[] {
+  return blogPosts;
+}
+
+export function getPostBySlug(slug: string): BlogPost | undefined {
+  return blogPosts.find((post) => post.slug === slug);
+}
+
+export function getRelatedPosts(current: BlogPost, limit = 2): BlogPost[] {
+  return blogPosts
+    .filter((post) => post.slug !== current.slug)
+    .sort(
+      (a, b) =>
+        new Date(b.date).getTime() - new Date(a.date).getTime()
+    )
+    .slice(0, limit);
+}

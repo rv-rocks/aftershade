@@ -1,17 +1,13 @@
-export function cn(
-  ...classes: Array<string | false | null | undefined>
-): string {
+export type ClassValue = string | number | null | false | undefined;
+
+export function cn(...classes: ClassValue[]): string {
   return classes.filter(Boolean).join(" ");
 }
 
-export function formatPrice(amount: number, currency = "₹"): string {
-  return `${currency}${amount.toLocaleString("en-IN")}`;
-}
-
-export function formatDate(iso: string): string {
-  return new Date(iso).toLocaleDateString("en-IN", {
-    day: "numeric",
-    month: "long",
-    year: "numeric",
-  });
+export function formatPrice(price: number): string {
+  return new Intl.NumberFormat("en-IN", {
+    style: "currency",
+    currency: "INR",
+    maximumFractionDigits: 0,
+  }).format(price);
 }

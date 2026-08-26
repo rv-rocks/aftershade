@@ -1,28 +1,40 @@
 import type { Metadata } from "next";
-import { PageHero } from "@/components/layout/PageHero";
-import { PageContainer } from "@/components/layout/PageContainer";
+import { getAllPosts } from "@/data/blog";
+import { PageHeader } from "@/components/layout/PageHeader";
+import { CTASection } from "@/components/layout/CTASection";
 import { BlogGrid } from "@/components/blog/BlogGrid";
-import { blogPosts } from "@/data/blog";
 
 export const metadata: Metadata = {
   title: "Blog",
   description:
-    "Notes on sketching, gifting and choosing the right photo — from the artist’s journal.",
+    "Guides, behind-the-art stories and gift ideas from the sketch studio.",
+  alternates: { canonical: "/blog" },
+  openGraph: {
+    title: "Blog | Creative Portraits",
+    description: "Guides and stories from the portrait studio.",
+  },
 };
 
 export default function BlogPage() {
+  const posts = getAllPosts();
+
   return (
     <>
-      <PageHero
-        title="Journal"
-        description="Notes on sketching, gifting and getting the best result from your photo."
-        crumbs={[{ label: "Home", href: "/" }, { label: "Blog" }]}
+      <PageHeader
+        eyebrow="The journal"
+        title="The Blog"
+        description="Guides on choosing photos, understanding sketches, gift ideas and a peek behind the art."
+        breadcrumbs={[{ label: "Home", href: "/" }, { label: "Blog" }]}
       />
-      <section className="bg-cream py-12 md:py-16">
-        <PageContainer>
-          <BlogGrid posts={blogPosts} />
-        </PageContainer>
+
+      <section className="py-12 sm:py-16">
+        <BlogGrid posts={posts} />
       </section>
+
+      <CTASection
+        title="Like What You See?"
+        description="Turn one of your own photos into a keepsake sketch."
+      />
     </>
   );
 }

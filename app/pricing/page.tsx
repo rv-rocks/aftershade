@@ -1,53 +1,61 @@
 import type { Metadata } from "next";
-import { PageHero } from "@/components/layout/PageHero";
-import { PageContainer } from "@/components/layout/PageContainer";
 import { PricingGrid } from "@/components/pricing/PricingGrid";
-import { CtaSection } from "@/components/common/CtaSection";
-import { PageTracker } from "@/components/analytics/PageTracker";
-import { whatsappLinks } from "@/lib/whatsapp";
+import { PageHeader } from "@/components/layout/PageHeader";
+import { CTASection } from "@/components/layout/CTASection";
+import { whatsappUrl, whatsappMessages } from "@/lib/whatsapp";
+import { Button } from "@/components/common/Button";
+import { PageContainer } from "@/components/layout/PageContainer";
 
 export const metadata: Metadata = {
   title: "Pricing",
   description:
-    "Simple, transparent packages for custom pencil portraits — A4, A3 and A2 sizes, couple, family and pet sketches.",
+    "Simple, honest pricing for handmade charcoal portraits and original oil paintings.",
+  alternates: { canonical: "/pricing" },
+  openGraph: {
+    title: "Pricing | Creative Portraits",
+    description: "Simple pricing for handmade charcoal portraits and paintings.",
+  },
 };
 
 export default function PricingPage() {
   return (
     <>
-      <PageHero
-        title="Pricing"
-        description="Every sketch is custom work, so pricing is based on size and subjects. Choose a package below, or message us for a quote on something different."
-        crumbs={[{ label: "Home", href: "/" }, { label: "Pricing" }]}
+      <PageHeader
+        eyebrow="Simple pricing"
+        title="Pricing & Packages"
+        description="Every portrait is handmade, so the price reflects the time, care and materials that go into each piece. Prices below are starting prices — exact quotes are confirmed on WhatsApp."
+        breadcrumbs={[{ label: "Home", href: "/" }, { label: "Pricing" }]}
       />
-      <PageTracker event="pricing_view" />
-      <section className="bg-cream py-12 md:py-16">
-        <PageContainer>
-          <PricingGrid />
-          <p className="mt-10 max-w-2xl text-sm leading-relaxed text-stone">
-            Prices shown are indicative. Your order is confirmed on WhatsApp,
-            after which you receive a secure Razorpay payment link. Payment
-            details are handled entirely by Razorpay — we never see your card
-            or bank information.
+
+      <section className="py-12 sm:py-16">
+        <PricingGrid />
+      </section>
+
+      <section className="border-t border-line bg-white/40">
+        <PageContainer className="py-14 text-center sm:py-20">
+          <h2 className="font-display text-2xl font-semibold text-ink sm:text-3xl">
+            Not sure which size to pick?
+          </h2>
+          <p className="mx-auto mt-3 max-w-xl text-pretty text-muted">
+            Send us a quick message and we&apos;ll help you choose the right
+            size and style for your budget.
           </p>
+          <Button
+            href={whatsappUrl(whatsappMessages.custom)}
+            external
+            variant="accent"
+            className="mt-6"
+            trackEvent="whatsapp_click"
+            trackParams={{ source: "pricing" }}
+          >
+            Ask About a Custom Portrait
+          </Button>
         </PageContainer>
       </section>
-      <CtaSection
-        title="Not sure which package fits?"
-        description="Send us your photo and idea on WhatsApp and we’ll suggest the best size and style."
-        primary={{
-          label: "Start Your Order",
-          href: "/order",
-          event: "order_click",
-          params: { source: "pricing_cta" },
-        }}
-        secondary={{
-          label: "Ask About Pricing",
-          href: whatsappLinks.question(),
-          external: true,
-          event: "whatsapp_click",
-          params: { source: "pricing_cta" },
-        }}
+
+      <CTASection
+        title="Payments Are Simple"
+        description="After your order is confirmed, you'll receive a secure Razorpay payment link — pay by UPI, card or net banking."
       />
     </>
   );
