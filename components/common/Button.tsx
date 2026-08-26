@@ -5,7 +5,7 @@ import type { ComponentProps } from "react";
 import { cn } from "@/lib/utils";
 import { track, type AnalyticsEvent } from "@/lib/analytics";
 
-type Variant = "primary" | "accent" | "outline" | "ghost";
+type Variant = "primary" | "accent" | "outline" | "outline-light" | "ghost";
 type Size = "sm" | "md" | "lg";
 
 const baseStyles =
@@ -16,6 +16,8 @@ const variantStyles: Record<Variant, string> = {
   accent: "bg-accent text-white hover:bg-ink",
   outline:
     "border border-line bg-transparent text-ink hover:border-accent hover:text-accent",
+  "outline-light":
+    "border border-cream/70 bg-transparent text-cream hover:border-white hover:bg-white/10",
   ghost: "bg-transparent text-ink hover:text-accent",
 };
 
