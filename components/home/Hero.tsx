@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { siteConfig, trustIndicators } from "@/data/site";
+import { siteConfig } from "@/data/site";
 import { whatsappUrl, whatsappMessages } from "@/lib/whatsapp";
 import { Button } from "@/components/common/Button";
 import { PageContainer } from "@/components/layout/PageContainer";
@@ -36,19 +36,7 @@ export function Hero() {
               View Gallery
             </Button>
           </div>
-          <ul className="mt-10 flex flex-wrap gap-x-6 gap-y-3">
-            {trustIndicators.map((item) => (
-              <li
-                key={item}
-                className="flex items-center gap-2 text-sm text-muted"
-              >
-                <span aria-hidden="true" className="text-accent">
-                  ✓
-                </span>
-                {item}
-              </li>
-            ))}
-          </ul>
+
         </div>
 
         <div className="relative mx-auto w-full max-w-md">

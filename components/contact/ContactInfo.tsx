@@ -1,16 +1,17 @@
 import { siteConfig } from "@/data/site";
 import { whatsappUrl, whatsappMessages } from "@/lib/whatsapp";
+import { formatPhone } from "@/lib/utils";
 
 const contactItems = [
   {
     label: "WhatsApp (Jenil)",
-    value: siteConfig.whatsappNumber,
+    value: formatPhone(siteConfig.whatsappNumber),
     href: whatsappUrl(whatsappMessages.chat),
     external: true,
   },
   {
     label: "WhatsApp (Vyom)",
-    value: siteConfig.whatsappNumberSecondary,
+    value: formatPhone(siteConfig.whatsappNumberSecondary ?? ""),
     href: whatsappUrl(whatsappMessages.chat, siteConfig.whatsappNumberSecondary),
     external: true,
   },

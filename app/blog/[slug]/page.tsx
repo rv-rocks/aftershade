@@ -76,13 +76,15 @@ export default async function BlogArticlePage({
           </p>
         </div>
 
-        <div className="mt-10 overflow-hidden rounded-sm bg-accent-light shadow-soft">
+        <div className="relative mt-10 aspect-[16/9] overflow-hidden rounded-sm bg-accent-light shadow-soft">
           <Image
             src={post.image}
             alt={post.imageAlt}
-            width={1600}
-            height={900}
-            className="h-auto w-full"
+            fill
+            priority
+            sizes="(min-width: 1024px) 960px, 100vw"
+            style={{ objectPosition: post.imagePosition }}
+            className="object-cover"
           />
         </div>
 

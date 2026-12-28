@@ -29,6 +29,13 @@ export type WhatsappLabel =
   | "Ask About Custom Sketch"
   | "Ask a Question";
 
+export function orderLikeArtwork(title: string): string {
+  return `Hi, I saw "${title}" in your gallery and would like to order something like it.
+
+Size:
+Number of Subjects:`;
+}
+
 export function orderOnWhatsapp(
   planTitle?: string,
   size?: string,

@@ -27,7 +27,14 @@ export function SectionHeading({
       )}
     >
       {eyebrow ? (
-        <p className="font-script text-2xl text-accent">{eyebrow}</p>
+        <p
+          className={cn(
+            "font-script text-2xl",
+            tone === "light" ? "text-accent-bright" : "text-accent"
+          )}
+        >
+          {eyebrow}
+        </p>
       ) : null}
       <h2
         className={cn(

@@ -3,6 +3,8 @@
 import { useCallback, useEffect, useRef } from "react";
 import Image from "next/image";
 import type { Artwork } from "@/types";
+import { Button } from "@/components/common/Button";
+import { orderLikeArtwork, whatsappUrl } from "@/lib/whatsapp";
 
 type ArtworkModalProps = {
   artwork: Artwork;
@@ -10,12 +12,24 @@ type ArtworkModalProps = {
 };
 
 export function ArtworkModal({ artwork, onClose }: ArtworkModalProps) {
+  const dialogRef = useRef<HTMLDivElement>(null);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
   const previouslyFocused = useRef<HTMLElement | null>(null);
 
   const handleKeyDown = useCallback(
     (event: KeyboardEvent) => {
       if (event.key === "Escape") onClose();
+      if (event.key !== "Tab") return;
+
+      // Keep keyboard focus inside the popup.
+      const items =
+        dialogRef.current?.querySelectorAll<HTMLElement>("a[href], button");
+      if (!items?.length) return;
+      const edge = event.shiftKey ? items[0] : items[items.length - 1];
+      if (document.activeElement === edge) {
+        event.preventDefault();
+        (event.shiftKey ? items[items.length - 1] : items[0]).focus();
+      }
     },
     [onClose]
   );
@@ -34,6 +48,7 @@ export function ArtworkModal({ artwork, onClose }: ArtworkModalProps) {
 
   return (
     <div
+      ref={dialogRef}
       role="dialog"
       aria-modal="true"
       aria-label={artwork.title}
@@ -85,6 +100,15 @@ export function ArtworkModal({ artwork, onClose }: ArtworkModalProps) {
           {artwork.description ? (
             <p className="mt-2 text-pretty text-muted">{artwork.description}</p>
           ) : null}
+          <Button
+            href={whatsappUrl(orderLikeArtwork(artwork.title))}
+            external
+            className="mt-5 w-full sm:w-auto"
+            trackEvent="order_click"
+            trackParams={{ source: "gallery", artwork: artwork.id }}
+          >
+            Order Something Like This
+          </Button>
         </div>
       </div>
     </div>

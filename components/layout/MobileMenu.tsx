@@ -36,7 +36,7 @@ export function MobileMenu({ links }: MobileMenuProps) {
     <div className="lg:hidden">
       <button
         type="button"
-        className="inline-flex h-10 w-10 items-center justify-center rounded-sm text-ink transition-colors hover:text-accent focus-visible:outline-2"
+        className="inline-flex h-11 w-11 items-center justify-center rounded-sm text-ink transition-colors hover:text-accent focus-visible:outline-2"
         aria-expanded={open}
         aria-controls={panelId}
         aria-label={open ? "Close menu" : "Open menu"}

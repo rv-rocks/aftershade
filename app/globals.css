@@ -7,7 +7,8 @@
   --color-ink: #171717;
   --color-muted: #5e5a54;
   --color-line: #ddd7ce;
-  --color-accent: #b28a58;
+  --color-accent: #8a6636;
+  --color-accent-bright: #b28a58; /* gold for dark backgrounds only */
   --color-accent-light: #e9dfd0;
   --color-dark: #171717;
 

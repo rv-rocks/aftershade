@@ -7,6 +7,8 @@ export type Artwork = {
   image: string;
   alt: string;
   featured?: boolean;
+  /** Wide artwork: shown whole on a mat instead of cropped to a tall card. */
+  landscape?: boolean;
   description?: string;
 };
 
@@ -16,7 +18,6 @@ export type PricingPlan = {
   size?: string;
   price: number;
   subjects: string;
-  paper: string;
   delivery: string;
   features: string[];
   paymentLink?: string;
@@ -51,6 +52,8 @@ export type BlogPost = {
   content: BlogBlock[];
   image: string;
   imageAlt: string;
+  /** CSS object-position that keeps the subject visible in a 16:9 crop. */
+  imagePosition?: string;
   date: string;
   readingTime: string;
   category: string;

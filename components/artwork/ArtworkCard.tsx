@@ -24,7 +24,10 @@ export function ArtworkCard({
           fill
           sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
           priority={priority}
-          className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+          className={cn(
+            "transition-transform duration-500 group-hover:scale-[1.03]",
+            artwork.landscape ? "object-contain p-3 sm:p-4" : "object-cover"
+          )}
         />
         <span
           aria-hidden="true"

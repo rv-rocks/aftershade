@@ -48,10 +48,7 @@ export function PricingCard({ plan, className }: PricingCardProps) {
           <dt>Subjects</dt>
           <dd className="text-ink">{plan.subjects}</dd>
         </div>
-        <div className="flex justify-between gap-4">
-          <dt>Paper</dt>
-          <dd className="text-ink">{plan.paper}</dd>
-        </div>
+
         <div className="flex justify-between gap-4">
           <dt>Delivery</dt>
           <dd className="text-ink">{plan.delivery}</dd>
@@ -69,7 +66,7 @@ export function PricingCard({ plan, className }: PricingCardProps) {
         ))}
       </ul>
 
-      <div className="mt-8 flex flex-col gap-3 pt-2">
+      <div className="mt-auto pt-8">
         <Button
           href={hasPaymentLink ? plan.paymentLink! : whatsappUrl(orderMessage)}
           external
@@ -80,19 +77,7 @@ export function PricingCard({ plan, className }: PricingCardProps) {
         >
           {hasPaymentLink ? "Pay Now" : "Order on WhatsApp"}
         </Button>
-        {!hasPaymentLink ? (
-          <Button
-            href={whatsappUrl(orderMessage)}
-            external
-            variant="outline"
-            size="sm"
-            className="w-full"
-            trackEvent="whatsapp_click"
-            trackParams={{ plan: plan.id }}
-          >
-            Ask About a Custom Portrait
-          </Button>
-        ) : null}
+
       </div>
     </div>
   );

@@ -15,13 +15,19 @@ export const metadata: Metadata = {
   },
 };
 
+const hasOrderForm = Boolean(process.env.NEXT_PUBLIC_TALLY_ORDER_URL);
+
 export default function OrderPage() {
   return (
     <>
       <PageHeader
         eyebrow="Start your commission"
         title="Commission Your Portrait"
-        description="Fill in the form below with your details and photo. The artists will confirm your order on WhatsApp and send a secure payment link to begin."
+        description={
+          hasOrderForm
+            ? "Fill in the form below with your details and photo. The artists will confirm your order on WhatsApp and send a secure payment link to begin."
+            : "Send us your photo on WhatsApp. The artists will confirm the details with you and send a secure payment link to begin."
+        }
         breadcrumbs={[{ label: "Home", href: "/" }, { label: "Order" }]}
       />
 
@@ -34,6 +40,7 @@ export default function OrderPage() {
       <CTASection
         title="Prefer to Talk First?"
         description="Not sure which package to choose? Chat with the artists before placing your order."
+        showOrderButton={false}
       />
     </>
   );

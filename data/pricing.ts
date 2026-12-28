@@ -10,14 +10,9 @@ export const pricingPlans: PricingPlan[] = [
     size: "A4",
     price: 1499,
     subjects: "1 subject",
-    paper: "Premium 220 GSM paper",
     delivery: "5–7 days",
     features: [
       "High-detail charcoal portrait",
-      "1 subject from a clear photo",
-      "Preview before finalization",
-      "Safe packaging & delivery",
-      "Free minor adjustments",
     ],
   },
   {
@@ -26,15 +21,10 @@ export const pricingPlans: PricingPlan[] = [
     size: "A3",
     price: 2499,
     subjects: "1 subject",
-    paper: "Premium 220 GSM paper",
     delivery: "6–8 days",
     features: [
       "High-detail charcoal portrait",
-      "1 subject from a clear photo",
       "Larger size for more detail",
-      "Preview before finalization",
-      "Safe packaging & delivery",
-      "Free minor adjustments",
     ],
     popular: true,
   },
@@ -44,15 +34,10 @@ export const pricingPlans: PricingPlan[] = [
     size: "A2",
     price: 3999,
     subjects: "1 subject",
-    paper: "Premium 220 GSM paper",
     delivery: "8–10 days",
     features: [
       "High-detail charcoal portrait",
-      "1 subject from a clear photo",
       "Museum-grade framing option",
-      "Preview before finalization",
-      "Safe packaging & delivery",
-      "Free minor adjustments",
     ],
   },
   {
@@ -61,14 +46,9 @@ export const pricingPlans: PricingPlan[] = [
     size: "A3 / A2",
     price: 2999,
     subjects: "2 subjects",
-    paper: "Premium 220 GSM paper",
     delivery: "6–9 days",
     features: [
-      "2 subjects from clear photos",
       "Warm, romantic composition",
-      "Preview before finalization",
-      "Safe packaging & delivery",
-      "Free minor adjustments",
     ],
   },
   {
@@ -77,14 +57,9 @@ export const pricingPlans: PricingPlan[] = [
     size: "A3 / A2",
     price: 4999,
     subjects: "Up to 5 subjects",
-    paper: "Premium 220 GSM paper",
     delivery: "8–12 days",
     features: [
-      "Up to 5 subjects per sketch",
       "Composition designed from multiple photos",
-      "Preview before finalization",
-      "Safe packaging & delivery",
-      "Free minor adjustments",
     ],
   },
   {
@@ -93,16 +68,20 @@ export const pricingPlans: PricingPlan[] = [
     size: "A4 / A3",
     price: 1799,
     subjects: "1 pet",
-    paper: "Premium 220 GSM paper",
     delivery: "5–7 days",
     features: [
       "Captures your pet's unique character",
       "Detail on fur and eyes",
-      "Preview before finalization",
-      "Safe packaging & delivery",
-      "Free minor adjustments",
     ],
   },
+];
+
+// Applies to every plan above, so it is listed once on the pricing page.
+export const includedWithEveryPlan: string[] = [
+  "Premium 220 GSM paper",
+  "Preview before finalization",
+  "Free minor adjustments",
+  "Safe packaging & delivery",
 ];
 
 export function getPlanById(id: string): PricingPlan | undefined {

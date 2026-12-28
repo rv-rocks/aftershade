@@ -80,7 +80,8 @@ Design tokens (colors, fonts, shadows) are defined in `app/globals.css` via Tail
 - Primary text: `#171717` (`text-ink`)
 - Secondary text: `#5E5A54` (`text-muted`)
 - Border: `#DDD7CE` (`border-line`)
-- Accent: `#B28A58` (`text-accent` / `bg-accent`)
+- Accent: `#8A6636` (`text-accent` / `bg-accent`)
+- Accent on dark sections: `#B28A58` (`text-accent-bright`)
 - Light accent: `#E9DFD0` (`bg-accent-light`)
 - Dark section: `#171717` (`bg-dark`)
 

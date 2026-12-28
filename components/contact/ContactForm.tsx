@@ -5,8 +5,9 @@ import { siteConfig } from "@/data/site";
 import { whatsappUrl } from "@/lib/whatsapp";
 import { track } from "@/lib/analytics";
 
+// text-base (16px) stops iPhones zooming in when a field is tapped.
 const inputStyles =
-  "w-full rounded-sm border border-line bg-white px-4 py-3 text-sm text-ink placeholder:text-muted/70 focus:outline-2 focus:outline-offset-0 focus:outline-accent";
+  "w-full rounded-sm border border-line bg-white px-4 py-3 text-base text-ink placeholder:text-muted/70 focus:outline-2 focus:outline-offset-0 focus:outline-accent";
 
 export function ContactForm() {
   const [status, setStatus] = useState<"idle" | "sent">("idle");

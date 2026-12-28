@@ -5,7 +5,13 @@ import type { ComponentProps } from "react";
 import { cn } from "@/lib/utils";
 import { track, type AnalyticsEvent } from "@/lib/analytics";
 
-type Variant = "primary" | "accent" | "outline" | "outline-light" | "ghost";
+type Variant =
+  | "primary"
+  | "light"
+  | "accent"
+  | "outline"
+  | "outline-light"
+  | "ghost";
 type Size = "sm" | "md" | "lg";
 
 const baseStyles =
@@ -13,6 +19,8 @@ const baseStyles =
 
 const variantStyles: Record<Variant, string> = {
   primary: "bg-ink text-cream hover:bg-accent hover:text-white",
+  // Main action on dark sections, where "primary" would disappear.
+  light: "bg-cream text-ink hover:bg-accent-light",
   accent: "bg-accent text-white hover:bg-ink",
   outline:
     "border border-line bg-transparent text-ink hover:border-accent hover:text-accent",
