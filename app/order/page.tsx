@@ -10,7 +10,7 @@ export const metadata: Metadata = {
     "Place your custom order — share your photo, choose charcoal or painting and let the artists bring it to life.",
   alternates: { canonical: "/order" },
   openGraph: {
-    title: "Commission a Custom Portrait | Creative Portraits",
+    title: "Commission a Custom Portrait | Aftershade",
     description: "Commission a handmade charcoal portrait or painting from your favorite photo.",
   },
 };

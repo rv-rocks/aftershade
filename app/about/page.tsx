@@ -13,7 +13,7 @@ export const metadata: Metadata = {
     "Meet Jenil Joshi and Vyom Patadiya, the artists behind the handmade charcoal portraits and oil paintings.",
   alternates: { canonical: "/about" },
   openGraph: {
-    title: "About the Artists | Creative Portraits",
+    title: "About the Artists | Aftershade",
     description: "Meet the hands behind the handmade portraits and paintings.",
   },
 };

@@ -13,7 +13,7 @@ export const metadata: Metadata = {
     "Learn how to commission a custom charcoal portrait or painting — from sending your photo to delivery. Plus tips for choosing the perfect reference photo.",
   alternates: { canonical: "/how-it-works" },
   openGraph: {
-    title: "How It Works | Creative Portraits",
+    title: "How It Works | Aftershade",
     description: "A simple six-step process from photo to finished artwork.",
   },
 };

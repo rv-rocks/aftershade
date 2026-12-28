@@ -58,8 +58,6 @@ export type BlogPost = {
 
 export type SiteConfig = {
   brandName: string;
-  /** Name shown beside the logo in the header. */
-  headerName: string;
   artistName: string;
   tagline: string;
   description: string;

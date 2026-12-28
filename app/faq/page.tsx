@@ -11,7 +11,7 @@ export const metadata: Metadata = {
     "Answers to the most common questions about ordering custom charcoal portraits and paintings, pricing, delivery, payments and more.",
   alternates: { canonical: "/faq" },
   openGraph: {
-    title: "FAQ | Creative Portraits",
+    title: "FAQ | Aftershade",
     description: "Common questions about custom charcoal portrait and painting orders.",
   },
 };

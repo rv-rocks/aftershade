@@ -3,8 +3,7 @@ import { testimonials } from "@/data/testimonials";
 
 export const siteConfig: SiteConfig = {
   // TODO: Replace instagramUrl with the real profile link.
-  brandName: "Creative Portraits",
-  headerName: "Aftershade",
+  brandName: "Aftershade",
   artistName: "Jenil Joshi & Vyom Patadiya",
   tagline: "Made with Patience, Detail and Soul",
   description:

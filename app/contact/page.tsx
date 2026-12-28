@@ -10,8 +10,8 @@ export const metadata: Metadata = {
     "Get in touch with the artists — chat on WhatsApp, send an email, or drop a message through the contact form.",
   alternates: { canonical: "/contact" },
   openGraph: {
-    title: "Contact | Creative Portraits",
-    description: "Get in touch with the artists at Creative Portraits.",
+    title: "Contact | Aftershade",
+    description: "Get in touch with the artists at Aftershade.",
   },
 };
 

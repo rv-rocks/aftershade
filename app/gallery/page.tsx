@@ -9,10 +9,10 @@ import { CTASection } from "@/components/layout/CTASection";
 export const metadata: Metadata = {
   title: "Gallery",
   description:
-    "Browse handmade black and white charcoal portraits and original oil paintings from Creative Portraits.",
+    "Browse handmade black and white charcoal portraits and original oil paintings from Aftershade.",
   alternates: { canonical: "/gallery" },
   openGraph: {
-    title: "Gallery | Creative Portraits",
+    title: "Gallery | Aftershade",
     description:
       "Handmade charcoal portraits and original oil paintings made in India.",
   },

@@ -12,7 +12,7 @@ export const metadata: Metadata = {
     "Simple, honest pricing for handmade charcoal portraits and original oil paintings.",
   alternates: { canonical: "/pricing" },
   openGraph: {
-    title: "Pricing | Creative Portraits",
+    title: "Pricing | Aftershade",
     description: "Simple pricing for handmade charcoal portraits and paintings.",
   },
 };

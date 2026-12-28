@@ -15,7 +15,7 @@ export const artworks: Artwork[] = [
     alt: "Hand-drawn charcoal portrait of a smiling subject",
     featured: true,
     description:
-      "A black and white charcoal portrait full of creativity and detail, showcasing the skill and artistic vision of Creative Portraits.",
+      "A black and white charcoal portrait full of creativity and detail, showcasing the skill and artistic vision of Aftershade.",
   },
   {
     id: "classical-girl",

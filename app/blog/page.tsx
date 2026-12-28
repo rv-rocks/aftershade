@@ -11,7 +11,7 @@ export const metadata: Metadata = {
     "Guides, behind-the-art stories and gift ideas from the sketch studio.",
   alternates: { canonical: "/blog" },
   openGraph: {
-    title: "Blog | Creative Portraits",
+    title: "Blog | Aftershade",
     description: "Guides and stories from the portrait studio.",
   },
 };

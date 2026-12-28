@@ -11,7 +11,7 @@ export const metadata: Metadata = {
     "Read what customers say about their handmade portrait experience — real people, real memories, real artwork.",
   alternates: { canonical: "/testimonials" },
   openGraph: {
-    title: "Testimonials | Creative Portraits",
+    title: "Testimonials | Aftershade",
     description: "Real words from happy customers of handmade charcoal portraits and paintings.",
   },
 };
