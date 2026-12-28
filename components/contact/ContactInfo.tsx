@@ -11,7 +11,7 @@ const contactItems = [
   {
     label: "WhatsApp (Vyom)",
     value: siteConfig.whatsappNumberSecondary,
-    href: whatsappUrl(whatsappMessages.chat),
+    href: whatsappUrl(whatsappMessages.chat, siteConfig.whatsappNumberSecondary),
     external: true,
   },
   {

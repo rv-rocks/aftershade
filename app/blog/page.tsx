@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { getAllPosts } from "@/data/blog";
 import { PageHeader } from "@/components/layout/PageHeader";
+import { PageContainer } from "@/components/layout/PageContainer";
 import { CTASection } from "@/components/layout/CTASection";
 import { BlogGrid } from "@/components/blog/BlogGrid";
 
@@ -28,7 +29,9 @@ export default function BlogPage() {
       />
 
       <section className="py-12 sm:py-16">
-        <BlogGrid posts={posts} />
+        <PageContainer>
+          <BlogGrid posts={posts} />
+        </PageContainer>
       </section>
 
       <CTASection

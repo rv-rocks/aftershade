@@ -8,6 +8,7 @@ export function HowItWorksPreview() {
     <section className="bg-dark text-cream">
       <PageContainer className="py-16 sm:py-24">
         <SectionHeading
+          tone="light"
           eyebrow="How it works"
           title="From Photo to Finished Art"
           description="A simple, personal process — you stay involved at every step."
@@ -35,8 +36,7 @@ export function HowItWorksPreview() {
         <div className="mt-12 text-center">
           <Button
             href="/how-it-works"
-            variant="outline"
-            className="border-cream/30 text-cream hover:border-accent hover:text-accent"
+            variant="outline-light"
             trackEvent="order_click"
             trackParams={{ source: "how_it_works_preview" }}
           >

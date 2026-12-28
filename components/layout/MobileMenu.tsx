@@ -12,14 +12,17 @@ type MobileMenuProps = {
 };
 
 export function MobileMenu({ links }: MobileMenuProps) {
-  const [open, setOpen] = useState(false);
   const panelId = useId();
   const pathname = usePathname();
+  // Remember which page the menu was opened on, so navigating closes it.
+  const [openPath, setOpenPath] = useState<string | null>(null);
+  const open = openPath === pathname;
+  const close = () => setOpenPath(null);
 
   useEffect(() => {
     if (!open) return;
     const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setOpen(false);
+      if (event.key === "Escape") setOpenPath(null);
     };
     document.addEventListener("keydown", onKeyDown);
     document.body.style.overflow = "hidden";
@@ -37,7 +40,7 @@ export function MobileMenu({ links }: MobileMenuProps) {
         aria-expanded={open}
         aria-controls={panelId}
         aria-label={open ? "Close menu" : "Open menu"}
-        onClick={() => setOpen((value) => !value)}
+        onClick={() => setOpenPath(open ? null : pathname)}
       >
         <svg
           aria-hidden="true"
@@ -65,17 +68,17 @@ export function MobileMenu({ links }: MobileMenuProps) {
               <Link
                 key={link.href}
                 href={link.href}
-                onClick={() => setOpen(false)}
+                onClick={close}
                 className={cn(
-                  "border-b border-line py-4 font-display text-2xl text-ink transition-colors hover:text-accent",
-                  pathname === link.href && "text-accent"
+                  "border-b border-line py-4 font-display text-2xl transition-colors hover:text-accent",
+                  pathname === link.href ? "text-accent" : "text-ink"
                 )}
               >
                 {link.label}
               </Link>
             ))}
           </nav>
-          <Button href="/order" size="lg" className="mt-8 w-full" onClick={() => setOpen(false)}>
+          <Button href="/order" size="lg" className="mt-8 w-full" onClick={close}>
             Commission a Portrait
           </Button>
         </div>

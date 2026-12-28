@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { PageHeader } from "@/components/layout/PageHeader";
+import { PageContainer } from "@/components/layout/PageContainer";
 import { TallyForm } from "@/components/order/TallyForm";
 import { CTASection } from "@/components/layout/CTASection";
 
@@ -25,7 +26,9 @@ export default function OrderPage() {
       />
 
       <section className="py-12 sm:py-16">
-        <TallyForm />
+        <PageContainer size="md">
+          <TallyForm />
+        </PageContainer>
       </section>
 
       <CTASection

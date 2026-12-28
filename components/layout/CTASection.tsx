@@ -29,9 +29,8 @@ export function CTASection({
           <Button
             href={whatsappUrl(whatsappMessages.chat)}
             external
-            variant="outline"
+            variant="outline-light"
             size="lg"
-            className="border-cream/30 text-cream hover:border-accent hover:text-accent"
           >
             Chat With Artist
           </Button>

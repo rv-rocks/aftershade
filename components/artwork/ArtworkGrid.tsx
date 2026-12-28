@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useSearchParams } from "next/navigation";
 import type { Artwork } from "@/types";
 import { ArtworkCard } from "@/components/artwork/ArtworkCard";
 import { CategoryFilter } from "@/components/artwork/CategoryFilter";
@@ -9,16 +10,22 @@ import { ArtworkModal } from "@/components/artwork/ArtworkModal";
 type ArtworkGridProps = {
   artworks: Artwork[];
   categories: { id: string; label: string }[];
-  initialCategory?: string;
 };
 
-export function ArtworkGrid({
-  artworks,
-  categories,
-  initialCategory = "all",
-}: ArtworkGridProps) {
-  const [activeCategory, setActiveCategory] = useState(initialCategory);
+export function ArtworkGrid({ artworks, categories }: ArtworkGridProps) {
   const [selected, setSelected] = useState<Artwork | null>(null);
+
+  // The URL is the source of truth, so links like /gallery?category=painting
+  // work even when the gallery is already open.
+  const requested = useSearchParams().get("category") ?? "all";
+  const activeCategory = categories.some(({ id }) => id === requested)
+    ? requested
+    : "all";
+
+  function selectCategory(id: string) {
+    const query = id === "all" ? "" : `?category=${encodeURIComponent(id)}`;
+    window.history.replaceState(null, "", `/gallery${query}`);
+  }
 
   const visible = artworks.filter(
     (artwork) =>
@@ -30,7 +37,7 @@ export function ArtworkGrid({
       <CategoryFilter
         categories={categories}
         active={activeCategory}
-        onChange={setActiveCategory}
+        onChange={selectCategory}
       />
 
       <div className="mt-10 grid grid-cols-2 gap-x-5 gap-y-10 sm:gap-x-8 lg:grid-cols-3">

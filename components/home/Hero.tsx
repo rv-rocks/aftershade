@@ -58,7 +58,7 @@ export function Hero() {
           />
           <div className="relative overflow-hidden rounded-sm shadow-lift">
             <Image
-              src="/images/artworks/smiley.jpg"
+              src="/images/artworks/classical-girl.jpg"
               alt="Hand-drawn black and white charcoal portrait artwork by the artist"
               width={1155}
               height={1600}

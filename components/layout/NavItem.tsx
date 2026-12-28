@@ -16,9 +16,9 @@ export function NavItem({ href, label }: NavItemProps) {
     <Link
       href={href}
       className={cn(
-        "relative py-2 text-sm tracking-wide text-muted transition-colors hover:text-ink",
+        "relative py-2 text-sm tracking-wide transition-colors hover:text-ink",
         "after:absolute after:inset-x-0 after:-bottom-0.5 after:h-px after:origin-left after:scale-x-0 after:bg-accent after:transition-transform after:duration-200 hover:after:scale-x-100",
-        isActive && "text-ink after:scale-x-100 after:bg-accent"
+        isActive ? "text-ink after:scale-x-100" : "text-muted"
       )}
       aria-current={isActive ? "page" : undefined}
     >

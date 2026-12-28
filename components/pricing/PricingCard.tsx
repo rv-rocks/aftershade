@@ -16,8 +16,8 @@ export function PricingCard({ plan, className }: PricingCardProps) {
   return (
     <div
       className={cn(
-        "relative flex flex-col rounded-sm border border-line bg-white/60 p-8 shadow-soft",
-        plan.popular && "border-accent bg-white",
+        "relative flex flex-col rounded-sm border p-8 shadow-soft",
+        plan.popular ? "border-accent bg-white" : "border-line bg-white/60",
         className
       )}
     >

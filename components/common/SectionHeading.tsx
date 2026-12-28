@@ -5,6 +5,8 @@ type SectionHeadingProps = {
   title: string;
   description?: string;
   align?: "left" | "center";
+  /** Use "light" on dark backgrounds. */
+  tone?: "dark" | "light";
   className?: string;
 };
 
@@ -13,6 +15,7 @@ export function SectionHeading({
   title,
   description,
   align = "center",
+  tone = "dark",
   className,
 }: SectionHeadingProps) {
   return (
@@ -26,11 +29,21 @@ export function SectionHeading({
       {eyebrow ? (
         <p className="font-script text-2xl text-accent">{eyebrow}</p>
       ) : null}
-      <h2 className="mt-2 text-balance text-3xl sm:text-4xl lg:text-5xl text-ink">
+      <h2
+        className={cn(
+          "mt-2 text-balance text-3xl sm:text-4xl lg:text-5xl",
+          tone === "light" ? "text-cream" : "text-ink"
+        )}
+      >
         {title}
       </h2>
       {description ? (
-        <p className="mt-4 text-pretty text-base leading-relaxed text-muted sm:text-lg">
+        <p
+          className={cn(
+            "mt-4 text-pretty text-base leading-relaxed sm:text-lg",
+            tone === "light" ? "text-cream/70" : "text-muted"
+          )}
+        >
           {description}
         </p>
       ) : null}

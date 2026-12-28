@@ -45,7 +45,7 @@ export function ArtworkModal({ artwork, onClose }: ArtworkModalProps) {
         className="absolute inset-0 bg-ink/80 backdrop-blur-sm"
       />
       <div
-        className="relative w-full max-w-2xl overflow-hidden rounded-sm bg-cream shadow-lift"
+        className="relative max-h-full w-full max-w-2xl overflow-y-auto rounded-sm bg-cream shadow-lift"
         onClick={(event) => event.stopPropagation()}
       >
         <button
@@ -66,7 +66,7 @@ export function ArtworkModal({ artwork, onClose }: ArtworkModalProps) {
             <path d="M6 6l12 12M18 6L6 18" strokeLinecap="round" />
           </svg>
         </button>
-        <div className="relative max-h-[70vh] w-full overflow-hidden bg-accent-light">
+        <div className="relative h-[60vh] w-full overflow-hidden bg-accent-light">
           <Image
             src={artwork.image}
             alt={artwork.alt}

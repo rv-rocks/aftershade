@@ -45,8 +45,8 @@ export function GiftBanner() {
             />
             <div className="relative overflow-hidden rounded-sm shadow-lift">
               <Image
-                src="/images/artworks/classical-girl.jpg"
-                alt="Handmade charcoal portrait of a classical Indian dancer, ideal as a gift"
+                src="/images/artworks/smiley.jpg"
+                alt="Handmade charcoal portrait of a smiling curly-haired girl, ideal as a gift"
                 width={710}
                 height={975}
                 className="h-auto w-full"

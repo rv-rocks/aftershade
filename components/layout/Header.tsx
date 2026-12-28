@@ -8,7 +8,9 @@ import { Button } from "@/components/common/Button";
 
 export function Header() {
   return (
-    <header className="sticky top-0 z-40 border-b border-line bg-cream/90 backdrop-blur">
+    // The blur sits on ::before because backdrop-filter on the header itself
+    // would make it the containing block for the fixed mobile menu panel.
+    <header className="sticky top-0 z-40 border-b border-line before:absolute before:inset-0 before:-z-10 before:bg-cream/90 before:backdrop-blur before:content-['']">
       <PageContainer className="flex h-16 items-center justify-between gap-4 sm:h-20">
         <Link
           href="/"
@@ -34,7 +36,7 @@ export function Header() {
         </nav>
 
         <div className="flex items-center gap-3">
-          <Button href="/order" size="sm" className="hidden sm:inline-flex">
+          <Button href="/order" size="sm" className="max-sm:hidden">
             Commission a Portrait
           </Button>
           <MobileMenu links={[{ label: "Home", href: "/" }, ...navLinks]} />

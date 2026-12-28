@@ -1,11 +1,14 @@
 import { siteConfig } from "@/data/site";
 
 /**
- * Build a wa.me link with a prefilled message for the artist's WhatsApp
- * number. The number always comes from data/site.ts — never duplicate it.
+ * Build a wa.me link with a prefilled message. Goes to the main WhatsApp
+ * number unless another is passed. Numbers always come from data/site.ts.
  */
-export function whatsappUrl(message: string): string {
-  const digits = siteConfig.whatsappNumber.replace(/\D/g, "");
+export function whatsappUrl(
+  message: string,
+  number: string = siteConfig.whatsappNumber
+): string {
+  const digits = number.replace(/\D/g, "");
   return `https://wa.me/${digits}?text=${encodeURIComponent(message)}`;
 }
 

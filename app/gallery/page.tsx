@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
+import { connection } from "next/server";
 import { artworks, categories } from "@/data/artworks";
 import { ArtworkGrid } from "@/components/artwork/ArtworkGrid";
 import { PageHeader } from "@/components/layout/PageHeader";
+import { PageContainer } from "@/components/layout/PageContainer";
 import { CTASection } from "@/components/layout/CTASection";
 
 export const metadata: Metadata = {
@@ -16,12 +18,9 @@ export const metadata: Metadata = {
   },
 };
 
-export default async function GalleryPage({
-  searchParams,
-}: {
-  searchParams: Promise<{ category?: string }>;
-}) {
-  const { category = "all" } = await searchParams;
+export default async function GalleryPage() {
+  // Render per request: ArtworkGrid reads ?category= with useSearchParams.
+  await connection();
 
   return (
     <>
@@ -32,11 +31,9 @@ export default async function GalleryPage({
         breadcrumbs={[{ label: "Home", href: "/" }, { label: "Gallery" }]}
       />
       <section className="py-12 sm:py-16">
-        <ArtworkGrid
-          artworks={artworks}
-          categories={categories}
-          initialCategory={category}
-        />
+        <PageContainer>
+          <ArtworkGrid artworks={artworks} categories={categories} />
+        </PageContainer>
       </section>
       <CTASection
         title="Have a Photo in Mind?"

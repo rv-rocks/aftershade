@@ -28,7 +28,9 @@ export default function PricingPage() {
       />
 
       <section className="py-12 sm:py-16">
-        <PricingGrid />
+        <PageContainer>
+          <PricingGrid />
+        </PageContainer>
       </section>
 
       <section className="border-t border-line bg-white/40">
