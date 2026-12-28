@@ -5,6 +5,8 @@ import { Button } from "@/components/common/Button";
 import { PageContainer } from "@/components/layout/PageContainer";
 
 export function TestimonialPreview() {
+  if (testimonials.length === 0) return null;
+
   const preview = testimonials.slice(0, 3);
 
   return (

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { notFound } from "next/navigation";
 import { testimonials } from "@/data/testimonials";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { CTASection } from "@/components/layout/CTASection";
@@ -16,6 +17,8 @@ export const metadata: Metadata = {
 };
 
 export default function TestimonialsPage() {
+  if (testimonials.length === 0) notFound();
+
   return (
     <>
       <PageHeader

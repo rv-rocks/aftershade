@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { siteConfig } from "@/data/site";
 import { getAllPosts } from "@/data/blog";
+import { testimonials } from "@/data/testimonials";
 
 const baseUrl = siteConfig.siteUrl;
 
@@ -12,7 +13,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/how-it-works",
     "/about",
     "/order",
-    "/testimonials",
+    ...(testimonials.length > 0 ? ["/testimonials"] : []),
     "/contact",
     "/faq",
     "/blog",

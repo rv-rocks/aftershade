@@ -1,8 +1,10 @@
 import type { NavLink, ProcessStep, SiteConfig } from "@/types";
+import { testimonials } from "@/data/testimonials";
 
 export const siteConfig: SiteConfig = {
-  // TODO: Replace instagramUrl and siteUrl with the real handles/domain before launch.
+  // TODO: Replace instagramUrl with the real profile link.
   brandName: "Creative Portraits",
+  headerName: "Aftershade",
   artistName: "Jenil Joshi & Vyom Patadiya",
   tagline: "Made with Patience, Detail and Soul",
   description:
@@ -12,15 +14,23 @@ export const siteConfig: SiteConfig = {
   email: "aftershade15@gmail.com",
   instagramUrl: "https://instagram.com/your-handle",
   location: "Gujarat, India",
-  siteUrl: "https://example.com",
+  // Used for canonical links, the sitemap and robots.txt. Update it if the
+  // site moves to a custom domain.
+  siteUrl: "https://aftershade.vercel.app",
 };
+
+// Testimonials links appear only once there are real reviews to show.
+const testimonialsLink: NavLink[] =
+  testimonials.length > 0
+    ? [{ label: "Testimonials", href: "/testimonials" }]
+    : [];
 
 export const navLinks: NavLink[] = [
   { label: "Gallery", href: "/gallery" },
   { label: "Pricing", href: "/pricing" },
   { label: "How It Works", href: "/how-it-works" },
   { label: "About", href: "/about" },
-  { label: "Testimonials", href: "/testimonials" },
+  ...testimonialsLink,
   { label: "Blog", href: "/blog" },
   { label: "FAQ", href: "/faq" },
   { label: "Contact", href: "/contact" },
@@ -38,7 +48,7 @@ export const footerPages: NavLink[] = [
   { label: "How It Works", href: "/how-it-works" },
   { label: "About", href: "/about" },
   { label: "Order", href: "/order" },
-  { label: "Testimonials", href: "/testimonials" },
+  ...testimonialsLink,
   { label: "Contact", href: "/contact" },
   { label: "FAQ", href: "/faq" },
   { label: "Blog", href: "/blog" },

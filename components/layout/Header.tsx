@@ -15,17 +15,17 @@ export function Header() {
         <Link
           href="/"
           className="group inline-flex items-center gap-2.5"
-          aria-label={`${siteConfig.brandName} — home`}
+          aria-label={`${siteConfig.headerName} — home`}
         >
           <Image
             src="/images/logo.jpg"
-            alt={`${siteConfig.brandName} logo`}
+            alt={`${siteConfig.headerName} logo`}
             width={1254}
             height={1254}
             className="h-9 w-9 rounded-sm bg-white object-contain p-1 shadow-sm transition-transform duration-300 group-hover:-rotate-6 sm:h-10 sm:w-10"
           />
           <span className="font-display text-xl font-semibold tracking-tight text-ink">
-            {siteConfig.brandName}
+            {siteConfig.headerName}
           </span>
         </Link>
 
