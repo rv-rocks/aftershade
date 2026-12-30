@@ -15,7 +15,7 @@ export const siteConfig: SiteConfig = {
   location: "Gujarat, India",
   // Used for canonical links, the sitemap and robots.txt. Update it if the
   // site moves to a custom domain.
-  siteUrl: "https://aftershade.vercel.app",
+  siteUrl: "https://aftershade.in",
 };
 
 // Testimonials links appear only once there are real reviews to show.
